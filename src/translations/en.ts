@@ -16,7 +16,7 @@ export const en = {
     greeting: 'Hello, I am',
     name: 'KONÉ HAMED',
     nickname: 'CC',
-    badge: 'EIT Student & Software Developer',
+    badge: 'Higher Technician in EIT & Software Developer',
     domains: [
       'Software & Web Development',
       'Electronics & Embedded Systems',

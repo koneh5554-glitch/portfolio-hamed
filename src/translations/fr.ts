@@ -16,7 +16,7 @@ export const fr = {
     greeting: 'Bonjour, je suis',
     name: 'KONÉ HAMED',
     nickname: 'CC',
-    badge: 'Étudiant en EIT & Développeur informatique',
+    badge: 'Technicien Supérieur en EIT & Développeur informatique',
     domains: [
       'Développement Informatique',
       'Électronique & Embarqué',

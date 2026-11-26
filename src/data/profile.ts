@@ -46,12 +46,12 @@ export const profileData: ProfileData = {
   shortName: 'Hamed Koné',
   pseudonym: 'CC',
   badgeTitle: {
-    fr: 'Étudiant en EIT & Développeur informatique',
-    en: 'EIT Student & Software Developer',
+    fr: 'Technicien Supérieur en EIT & Développeur informatique',
+    en: 'Higher Technician in EIT & Software Developer',
   },
   heroHeadline: {
-    fr: 'Étudiant en EIT | Développeur informatique | Passionné de technologies et d\'innovation.',
-    en: 'EIT Student | Software Developer | Technology & Innovation Enthusiast.',
+    fr: 'Élève Technicien Supérieur en EIT | Développeur informatique | Passionné de technologies et d\'innovation.',
+    en: 'Higher Technician Student in EIT | Software Developer | Technology & Innovation Enthusiast.',
   },
   tagline: {
     fr: 'Je transforme les idées en solutions technologiques, en associant informatique, électronique et innovation.',

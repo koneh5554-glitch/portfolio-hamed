@@ -5,11 +5,9 @@ import { useTheme } from '../context/ThemeContext';
 import { 
   Sun, 
   Moon, 
-  Globe, 
   Menu, 
   X, 
   FileDown, 
-  Terminal,
   FolderGit2,
   Briefcase,
   GraduationCap,
@@ -59,75 +57,62 @@ export const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
-          {/* Logo / Brand */}
+          {/* Logo / Brand (Jensen Omega style) */}
           <Link
             to="/"
             onClick={() => {
               setMobileMenuOpen(false);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-3 group"
+            className="flex items-center gap-2 group"
           >
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white font-black text-lg shadow-lg shadow-orange-500/30 ring-1 ring-white/20 group-hover:scale-105 transition-transform">
-              <span>{profileData.pseudonym}</span>
-              <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-              </span>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-black text-sm sm:text-base tracking-tight text-white group-hover:text-orange-400 transition-colors">
-                {profileData.fullName}
-              </span>
-              <span className="text-[11px] font-bold tracking-wide text-orange-400 flex items-center gap-1">
-                <Terminal className="w-3 h-3 inline" />
-                {profileData.academic.specialtyShort} • {profileData.academic.schoolShort}
-              </span>
-            </div>
+            <span className="font-extrabold text-base sm:text-lg tracking-tight text-white group-hover:text-slate-200 transition-colors">
+              {profileData.fullName}
+            </span>
+            <span className="w-2 h-2 rounded-full bg-[#ff5733]" />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 p-1.5 rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-xl shadow-xl">
+          <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
                   key={link.href}
                   to={link.href}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-xl transition-all duration-200 ${
+                  className={`transition-colors py-1 relative ${
                     active
-                      ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/30'
-                      : 'text-slate-300 hover:text-orange-400 hover:bg-white/5'
+                      ? 'text-white font-bold'
+                      : 'hover:text-[#ff5733]'
                   }`}
                 >
-                  {link.icon}
                   <span>{link.label}</span>
+                  {active && (
+                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#ff5733] rounded-full" />
+                  )}
                 </Link>
               );
             })}
           </nav>
 
           {/* Right Action Controls */}
-          <div className="hidden sm:flex items-center gap-2">
+          <div className="hidden sm:flex items-center gap-3">
             {/* Language Switch */}
             <button
               onClick={toggleLanguage}
               aria-label={t.lang.toggleLang}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl bg-slate-900/80 text-slate-300 hover:text-orange-400 hover:border-orange-500/40 border border-white/10 transition-all cursor-pointer"
+              className="px-2.5 py-1 text-xs font-bold rounded-lg bg-slate-900 text-slate-400 hover:text-[#ff5733] border border-slate-800 transition-all cursor-pointer"
             >
-              <Globe className="w-3.5 h-3.5 text-orange-400" />
               <span>{language.toUpperCase()}</span>
             </button>
 
-            {/* Quick CV Download button */}
-            <a
-              href="./docs/CV_KONE_HAMED_EIT.pdf"
-              download="CV_KONE_HAMED_EIT.pdf"
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-black rounded-xl bg-orange-500 hover:bg-orange-600 text-white shadow-md shadow-orange-500/30 hover:scale-105 transition-all"
+            {/* Contact CTA */}
+            <Link
+              to="/contact"
+              className="px-4 py-1.5 text-xs font-bold rounded-lg bg-[#ff5733] hover:bg-[#ff6e4e] text-white shadow-md shadow-[#ff5733]/20 transition-all"
             >
-              <FileDown className="w-3.5 h-3.5" />
-              <span>CV</span>
-            </a>
+              <span>{language === 'fr' ? 'Me contacter' : 'Contact'}</span>
+            </Link>
           </div>
 
           {/* Mobile hamburger button */}
