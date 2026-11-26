@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import avatarImg from '../assets/avatar.jpg';
 import { useLanguage } from '../translations/LanguageContext';
@@ -8,217 +8,217 @@ import { projectsData } from '../data/projects';
 import { experiencesData } from '../data/experience';
 import { ProjectCard } from '../components/ProjectCard';
 import { 
-  ArrowRight, 
+  ArrowUpRight, 
   Send, 
   FileDown, 
-  Sparkles, 
-  Cpu, 
   Globe, 
   Server, 
   Briefcase, 
   FolderGit2, 
   Building2, 
   CheckCircle2, 
-  Layers
+  Radio, 
+  Bot, 
+  Zap 
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
 
 export const HomePage: React.FC = () => {
-  const { language, t } = useLanguage();
-  const [currentDomainIdx, setCurrentDomainIdx] = useState(0);
+  const { language } = useLanguage();
 
-  const domains = t.hero.domains;
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentDomainIdx((prev) => (prev + 1) % domains.length);
-    }, 2800);
-    return () => clearInterval(interval);
-  }, [domains.length]);
-
-  // Featured 3 top projects
+  // Top 3 featured projects with cover images
   const featuredProjects = projectsData.slice(0, 3);
-  // Featured 2 internships
+  // Top 2 internships
   const featuredExperiences = experiencesData.slice(0, 2);
 
+  const marqueeKeywords = [
+    'SYSTÈMES EMBARQUÉS',
+    'ROBOTIQUE MOBILE',
+    'IOT & TÉLÉMÉTRIE',
+    'DÉVELOPPEMENT WEB',
+    'PYTHON & DJANGO',
+    'ARDUINO & ESP32',
+    'LINUX UBUNTU SERVER',
+    'SÉCURITÉ INCENDIE SSI',
+    'THINGSBOARD',
+    'ÉLECTRONIQUE DE PUISSANCE',
+  ];
+
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative overflow-hidden bg-[#0a0c12] text-slate-100">
       
       {/* ============================================================ */}
-      {/* 1. HERO SECTION                                              */}
+      {/* 1. HERO SECTION (Behance / Award-winning High-Contrast Style) */}
       {/* ============================================================ */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-28 pb-16 overflow-hidden">
-        {/* Ambient lighting effects */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 sm:w-[550px] h-96 sm:h-[550px] bg-blue-600/15 dark:bg-blue-600/20 rounded-full blur-[130px] pointer-events-none -z-10" />
-        <div className="absolute top-1/3 left-1/4 w-72 h-72 bg-indigo-600/10 dark:bg-indigo-600/15 rounded-full blur-[100px] pointer-events-none -z-10" />
+      <section className="relative min-h-[92vh] flex items-center justify-center pt-32 pb-20 overflow-hidden">
+        
+        {/* Ambient lighting glows */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-600/10 rounded-full blur-[160px] pointer-events-none -z-10" />
+        <div className="absolute top-1/3 left-1/4 w-80 h-80 bg-blue-600/10 rounded-full blur-[140px] pointer-events-none -z-10" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             
-            {/* Left Column: Headlines & Actions */}
+            {/* Left Column: Bold Typography & Headlines */}
             <div className="lg:col-span-7 flex flex-col items-start text-left">
               
-              {/* Status pill */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-6">
+              {/* Greeting pill */}
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-black tracking-wide uppercase bg-slate-900/90 border border-orange-500/30 text-orange-400 mb-6 shadow-lg shadow-orange-500/10">
                 <span className="flex h-2 w-2 relative">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
-                <span>{t.hero.statusAvailable}</span>
-                <span className="hidden sm:inline text-slate-400 dark:text-slate-500">•</span>
-                <span className="hidden sm:inline text-slate-600 dark:text-slate-300 font-normal">
-                  {t.hero.statusSubtext}
-                </span>
+                <span>{language === 'fr' ? 'DISPONIBLE POUR STAGE & OPPORTUNITÉS' : 'AVAILABLE FOR INTERNSHIP & ROLES'}</span>
+                <span className="text-slate-600">•</span>
+                <span className="text-slate-300 font-bold">{profileData.pseudonym}</span>
               </div>
 
-              {/* Name & Pseudonym */}
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-3">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white">
-                  {profileData.fullName}
-                </h1>
-                <span className="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold text-sm sm:text-base shadow-md shadow-blue-500/25 ring-1 ring-white/20">
-                  {profileData.pseudonym}
+              {/* Huge Editorial Headline */}
+              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] text-white mb-6">
+                {profileData.fullName}
+                <span className="block mt-2 bg-gradient-to-r from-orange-500 via-amber-400 to-yellow-400 bg-clip-text text-transparent">
+                  {language === 'fr' ? 'Ingénieur EIT & Dev' : 'EIT Engineer & Dev'}
                 </span>
-              </div>
+              </h1>
 
-              {/* Subtitle / Title */}
-              <div className="text-lg sm:text-xl font-bold text-blue-600 dark:text-blue-400 mb-4 flex items-center gap-2">
-                <Cpu className="w-5 h-5 text-blue-500" />
-                <span>{profileData.badgeTitle[language]}</span>
-              </div>
-
-              {/* Animated domain pill */}
-              <div className="h-8 flex items-center gap-2 text-sm sm:text-base font-semibold text-slate-700 dark:text-slate-300 mb-6">
-                <span className="text-slate-400 font-normal">
-                  {language === 'fr' ? 'Spécialisé en :' : 'Focused on:'}
-                </span>
-                <span className="px-3 py-1 rounded-lg bg-blue-500/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-300 border border-blue-500/30 font-bold transition-all duration-300">
-                  {domains[currentDomainIdx]}
-                </span>
-              </div>
-
-              {/* Short Presentation statement */}
-              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-6 max-w-2xl">
-                « {profileData.shortPresentation[language]} »
+              {/* Tagline / Subtitle */}
+              <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed mb-8 max-w-xl">
+                {profileData.shortPresentation[language]}
               </p>
 
-              {/* Academic badge */}
-              <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-8 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
-                <Layers className="w-4 h-4 text-blue-500 flex-shrink-0" />
-                <span>
-                  {profileData.academic.institutionShort} • {profileData.academic.schoolShort} • {profileData.academic.departmentShort} • {profileData.academic.specialtyShort}
-                </span>
+              {/* Social Proof Stats Counter (Behance Style) */}
+              <div className="grid grid-cols-3 gap-3 sm:gap-6 py-5 px-6 rounded-3xl bg-slate-900/80 border border-white/10 backdrop-blur-xl mb-8 w-full max-w-lg shadow-xl">
+                <div>
+                  <div className="text-2xl sm:text-3xl font-black text-orange-400 tracking-tight">08+</div>
+                  <div className="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mt-0.5">
+                    {language === 'fr' ? 'Projets Concrets' : 'Real Projects'}
+                  </div>
+                </div>
+                <div className="border-x border-white/10 px-3 sm:px-6">
+                  <div className="text-2xl sm:text-3xl font-black text-white tracking-tight">03+</div>
+                  <div className="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mt-0.5">
+                    {language === 'fr' ? 'Années Terrain' : 'Field Exp.'}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-2xl sm:text-3xl font-black text-emerald-400 tracking-tight">100%</div>
+                  <div className="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mt-0.5">
+                    {language === 'fr' ? 'Hardware & Dev' : 'Hard & Soft'}
+                  </div>
+                </div>
               </div>
 
-              {/* Action Buttons */}
+              {/* Action Buttons (Behance High-End Style) */}
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-8">
                 <Link
-                  to="/projets"
-                  className="flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 transition-all hover:-translate-y-0.5"
+                  to="/contact"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm shadow-xl shadow-orange-500/25 transition-all hover:scale-105 active:scale-95"
                 >
-                  <span>{t.hero.discoverProjects}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>{language === 'fr' ? 'Me Contacter' : 'Get In Touch'}</span>
+                  <ArrowUpRight className="w-4 h-4" />
                 </Link>
 
                 <Link
-                  to="/stages"
-                  className="flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200 bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition-all hover:-translate-y-0.5"
+                  to="/projets"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 text-white font-bold text-sm border border-white/10 transition-all hover:scale-105"
                 >
-                  <Briefcase className="w-4 h-4 text-blue-500" />
-                  <span>{language === 'fr' ? 'Voir mes stages' : 'View internships'}</span>
+                  <span>{language === 'fr' ? 'Explorer mes Projets' : 'Explore Projects'}</span>
+                  <ArrowUpRight className="w-4 h-4 text-orange-400" />
                 </Link>
 
                 <a
                   href="./docs/CV_KONE_HAMED_EIT.pdf"
                   download="CV_KONE_HAMED_EIT.pdf"
-                  className="flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-blue-600 dark:text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 transition-all hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white font-semibold text-xs border border-white/10 transition-all"
                 >
-                  <FileDown className="w-4 h-4" />
-                  <span>{t.hero.downloadCv}</span>
+                  <FileDown className="w-4 h-4 text-orange-400" />
+                  <span>CV (PDF)</span>
                 </a>
               </div>
 
               {/* Social profiles & GitHub / LinkedIn */}
-              <div className="flex items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-400">
-                <span>Réseaux :</span>
+              <div className="flex items-center gap-3 text-xs font-semibold text-slate-400">
+                <span className="uppercase tracking-wider text-[11px] text-slate-500 font-bold">Réseaux :</span>
                 <a
                   href={contactData.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-blue-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 hover:text-orange-400 hover:border-orange-500/40 transition-colors"
                 >
-                  <GithubIcon className="w-4 h-4" />
+                  <GithubIcon className="w-3.5 h-3.5" />
                   <span>GitHub</span>
                 </a>
                 <a
                   href={contactData.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-blue-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 hover:text-orange-400 hover:border-orange-500/40 transition-colors"
                 >
-                  <LinkedinIcon className="w-4 h-4" />
+                  <LinkedinIcon className="w-3.5 h-3.5" />
                   <span>LinkedIn</span>
                 </a>
               </div>
 
             </div>
 
-            {/* Right Column: Sleek Photo Card */}
-            <div className="lg:col-span-5 flex justify-center">
+            {/* Right Column: Stylized Portrait Frame with Floating Tech Badges */}
+            <div className="lg:col-span-5 flex justify-center relative">
               <div className="relative w-full max-w-sm sm:max-w-md">
                 
-                {/* Glow behind frame */}
-                <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-cyan-400 opacity-30 dark:opacity-40 blur-xl" />
+                {/* Ambient glow behind avatar */}
+                <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-orange-500 via-amber-500 to-cyan-500 opacity-20 blur-2xl" />
 
-                <div className="relative rounded-3xl glass-card overflow-hidden p-6 sm:p-8 border border-white/20 dark:border-white/10 shadow-2xl">
+                {/* Main Card Frame */}
+                <div className="relative rounded-3xl overflow-hidden bg-slate-900/90 border border-white/15 p-4 sm:p-5 shadow-2xl backdrop-blur-xl">
                   
-                  {/* Photo Container */}
-                  <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-slate-900 border border-white/10 shadow-inner group">
+                  {/* Portrait photo */}
+                  <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-slate-950 border border-white/10 group">
                     <img
                       src={avatarImg}
                       alt={`${profileData.fullName} (${profileData.pseudonym})`}
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                     />
                     
-                    {/* Bottom gradient */}
+                    {/* Bottom gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent pointer-events-none" />
 
-                    {/* Corner marks */}
-                    <div className="absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-blue-400" />
-                    <div className="absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 border-blue-400" />
-                    <div className="absolute bottom-3 left-3 w-3 h-3 border-b-2 border-l-2 border-blue-400" />
-                    <div className="absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-blue-400" />
+                    {/* Corner Crosshairs (Tech aesthetic) */}
+                    <div className="absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-orange-400" />
+                    <div className="absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 border-orange-400" />
+                    <div className="absolute bottom-3 left-3 w-3 h-3 border-b-2 border-l-2 border-orange-400" />
+                    <div className="absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-orange-400" />
 
-                    {/* Overlay badge */}
-                    <div className="absolute bottom-4 left-4 right-4 z-10 flex flex-col items-center text-center p-3 rounded-xl bg-slate-900/85 backdrop-blur-md border border-white/10">
-                      <span className="text-sm font-black text-white tracking-wide flex items-center gap-2">
-                        <span>{profileData.fullName}</span>
-                        <span className="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-extrabold">
-                          {profileData.pseudonym}
-                        </span>
-                      </span>
-                      <span className="text-[11px] text-blue-400 font-semibold mt-0.5">
-                        {profileData.academic.specialtyShort} • {profileData.academic.institutionShort}
-                      </span>
+                    {/* Overlay badge at bottom */}
+                    <div className="absolute bottom-3 left-3 right-3 z-10 p-3 rounded-xl bg-slate-900/90 backdrop-blur-md border border-white/10 flex items-center justify-between">
+                      <div>
+                        <div className="text-sm font-black text-white flex items-center gap-1.5">
+                          <span>{profileData.fullName}</span>
+                          <span className="px-1.5 py-0.2 rounded bg-orange-500 text-white text-[10px] font-black">
+                            {profileData.pseudonym}
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-orange-400 font-semibold mt-0.5">
+                          {profileData.academic.specialtyShort} • {profileData.academic.schoolShort}
+                        </div>
+                      </div>
+                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                     </div>
                   </div>
 
-                  {/* Dual competence badge */}
-                  <div className="mt-4 p-3 rounded-xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-blue-600/10 text-blue-500">
-                      <Sparkles className="w-4 h-4" />
-                    </div>
-                    <div className="text-left">
-                      <p className="text-xs font-bold text-slate-900 dark:text-white">
-                        Polyvalence Matériel & Logiciel
-                      </p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                        Arduino • Python • PHP • Linux • ThingsBoard
-                      </p>
-                    </div>
+                  {/* Floating Micro-Badge 1: Robotics */}
+                  <div className="absolute -top-3 -right-3 sm:-right-4 px-3.5 py-2 rounded-2xl bg-slate-900/95 border border-orange-500/40 shadow-xl backdrop-blur-md flex items-center gap-2">
+                    <Bot className="w-4 h-4 text-orange-400" />
+                    <span className="text-xs font-extrabold text-white">Robotique 300 kg</span>
+                  </div>
+
+                  {/* Floating Micro-Badge 2: IoT */}
+                  <div className="absolute -bottom-3 -left-3 sm:-left-4 px-3.5 py-2 rounded-2xl bg-slate-900/95 border border-cyan-500/40 shadow-xl backdrop-blur-md flex items-center gap-2">
+                    <Radio className="w-4 h-4 text-cyan-400" />
+                    <span className="text-xs font-extrabold text-white">IoT ThingsBoard</span>
                   </div>
 
                 </div>
+
               </div>
             </div>
 
@@ -227,208 +227,197 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ============================================================ */}
-      {/* 2. THREE CORE PILLARS                                        */}
+      {/* 2. INFINITE RUNNING TICKER / MARQUEE BAND (Behance Style)    */}
       {/* ============================================================ */}
-      <section className="py-12 relative border-y border-slate-200/60 dark:border-slate-800/60 bg-slate-50/50 dark:bg-slate-900/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            {/* Pillar 1 */}
-            <div className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-white/10 hover:border-blue-500/40 transition-all">
-              <div className="p-3 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 w-fit mb-4">
-                <Cpu className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
-                Systèmes Embarqués & IoT
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                Conception électronique, microcontrôleurs (Arduino, ESP32), pilotage de capteurs, télémétrie GSM/GPS et intégration ThingsBoard.
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {['Arduino', 'ESP32', 'SIM808', 'ThingsBoard', 'C/C++'].map((item, i) => (
-                  <span key={i} className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                    {item}
-                  </span>
-                ))}
-              </div>
+      <section className="py-5 bg-orange-500 border-y border-orange-600 overflow-hidden select-none">
+        <div className="animate-marquee flex items-center gap-8 whitespace-nowrap text-slate-950 font-black text-sm uppercase tracking-widest">
+          {marqueeKeywords.concat(marqueeKeywords).map((word, idx) => (
+            <div key={idx} className="flex items-center gap-8">
+              <span>{word}</span>
+              <span className="text-white text-base">★</span>
             </div>
-
-            {/* Pillar 2 */}
-            <div className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-white/10 hover:border-indigo-500/40 transition-all">
-              <div className="p-3 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 w-fit mb-4">
-                <Globe className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
-                Développement Logiciel & Web
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                Architecture d'applications complètes : interfaces responsives, back-end robuste (Python/Django, PHP), et bases de données relationnelles.
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {['Python', 'Django', 'PHP', 'JavaScript', 'React', 'SQL'].map((item, i) => (
-                  <span key={i} className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Pillar 3 */}
-            <div className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 transition-all">
-              <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 w-fit mb-4">
-                <Server className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
-                Réseaux, Systèmes & Terrain
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                Administration Linux (Ubuntu Server), protocoles TCP/IP, sécurité incendie industrielle (SSI / PACIFIC) et dépannage électromécanique.
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {['Linux', 'TCP/IP', 'Apache', 'SSI / PACIFIC', 'Câblage'].map((item, i) => (
-                  <span key={i} className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-          </div>
+          ))}
         </div>
       </section>
 
       {/* ============================================================ */}
-      {/* 3. ESSENTIAL ABOUT / PRESENTATION                            */}
+      {/* 3. BENTO GRID: DOMAINES D'EXPERTISE ("What I do for projects")*/}
       {/* ============================================================ */}
-      <section className="py-20 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="glass-card rounded-3xl p-8 sm:p-12 border border-slate-200 dark:border-white/10 shadow-xl max-w-4xl mx-auto">
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-              <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-                {language === 'fr' ? 'À propos de moi' : 'About me'}
-              </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                INP-HB • ESI • EIT
-              </span>
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-6">
-              {profileData.polyvalenceHighlight[language]}
-            </h2>
-
-            <div className="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-              <p>{profileData.fullBio.paragraph1[language]}</p>
-              <p>{profileData.fullBio.paragraph2[language]}</p>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
-              <Link
-                to="/parcours"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 hover:underline"
-              >
-                <span>{language === 'fr' ? 'Découvrir tout mon parcours & mes compétences' : 'View full background & qualifications'}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-
-              <div className="flex items-center gap-3">
-                <Link
-                  to="/stages"
-                  className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold transition-colors"
-                >
-                  {language === 'fr' ? 'Voir mes stages' : 'Internships'}
-                </Link>
-                <Link
-                  to="/contact"
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors"
-                >
-                  {language === 'fr' ? 'Me contacter' : 'Contact me'}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/* 4. FEATURED PROJECTS PREVIEW                                 */}
-      {/* ============================================================ */}
-      <section className="py-20 relative bg-slate-50/50 dark:bg-[#070b12]/50 border-t border-slate-200/60 dark:border-slate-800/60">
+      <section className="py-24 relative bg-slate-950/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 mb-3">
-                <FolderGit2 className="w-3.5 h-3.5" />
-                <span>Sélection de Projets</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-orange-500/10 text-orange-400 border border-orange-500/30 mb-3">
+                <Zap className="w-3.5 h-3.5" />
+                <span>Ce que j'apporte</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white">
-                {language === 'fr' ? 'Projets Phares & Réalisations' : 'Featured Projects'}
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+                {language === 'fr' ? 'Mes Domaines d\'Expertise' : 'Areas of Expertise'}
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
-                {language === 'fr'
-                  ? 'Aperçu de mes travaux en robotique autonome, télémétrie IoT et ingénierie logicielle.'
-                  : 'A glance at my work in autonomous robotics, IoT telemetry, and software engineering.'}
-              </p>
+            </div>
+            <p className="text-sm sm:text-base text-slate-400 max-w-md">
+              {language === 'fr'
+                ? 'Une triple compétence rare combinant électronique embarquée, développement full-stack et sens du diagnostic terrain.'
+                : 'A versatile synergy combining embedded hardware, full-stack software development, and industrial troubleshooting.'}
+            </p>
+          </div>
+
+          {/* Bento Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            {/* Bento Card 1 */}
+            <div className="glass-card rounded-3xl p-7 border border-white/10 hover:border-orange-500/50 flex flex-col justify-between group">
+              <div>
+                <div className="p-3.5 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-orange-400 w-fit mb-5 group-hover:scale-110 transition-transform">
+                  <Bot className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-orange-400 transition-colors">
+                  Systèmes Embarqués & Robotique
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">
+                  Conception de robots autonomes, régulation moteur coupleux, gestion des capteurs ultrasons/IR, et dimensionnement batterie.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/10">
+                {['Arduino', 'ESP32', 'C/C++', 'Pont en H L298N', 'LiDAR/Ultrasons'].map((t, i) => (
+                  <span key={i} className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-white/5">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Bento Card 2 */}
+            <div className="glass-card rounded-3xl p-7 border border-white/10 hover:border-cyan-500/50 flex flex-col justify-between group">
+              <div>
+                <div className="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 w-fit mb-5 group-hover:scale-110 transition-transform">
+                  <Radio className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">
+                  IoT, Télémétrie & Télécoms
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">
+                  Balises GPS connectées, modem SIM808 GSM/GPRS, décodage des trames NMEA et tableaux de bord en temps réel sous ThingsBoard.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/10">
+                {['SIM808', 'ThingsBoard', 'NMEA GPS', 'MQTT / HTTP', 'Réseaux Mobiles'].map((t, i) => (
+                  <span key={i} className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-white/5">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Bento Card 3 */}
+            <div className="glass-card rounded-3xl p-7 border border-white/10 hover:border-indigo-500/50 flex flex-col justify-between group">
+              <div>
+                <div className="p-3.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 w-fit mb-5 group-hover:scale-110 transition-transform">
+                  <Globe className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">
+                  Développement Logiciel & Web
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">
+                  Conception d'applications web robustes en Python/Django et PHP, bases de données relationnelles MySQL/PostgreSQL et interfaces React.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/10">
+                {['Python', 'Django', 'PHP', 'React', 'SQL', 'Git'].map((t, i) => (
+                  <span key={i} className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-white/5">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Bento Card 4 */}
+            <div className="glass-card rounded-3xl p-7 border border-white/10 hover:border-emerald-500/50 flex flex-col justify-between group">
+              <div>
+                <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 w-fit mb-5 group-hover:scale-110 transition-transform">
+                  <Server className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">
+                  Systèmes Linux & Terrain
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">
+                  Administration Linux Ubuntu Server, sécurité incendie industrielle (système PACIFIC / SSI), câblage et diagnostic électromécanique.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/10">
+                {['Ubuntu Server', 'TCP/IP', 'Système PACIFIC', 'SSI', 'Diagnostic 12V'].map((t, i) => (
+                  <span key={i} className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-white/5">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 4. FEATURED PROJECTS WITH REAL HIGH-TECH COVER IMAGES        */}
+      {/* ============================================================ */}
+      <section className="py-24 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-orange-500/10 text-orange-400 border border-orange-500/30 mb-3">
+                <FolderGit2 className="w-3.5 h-3.5" />
+                <span>Réalisations Concrètes</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+                {language === 'fr' ? 'Projets Phares' : 'Featured Projects'}
+              </h2>
             </div>
 
             <Link
               to="/projets"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/25 transition-all self-start md:self-auto"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs shadow-lg shadow-orange-500/25 transition-all self-start md:self-auto hover:scale-105"
             >
-              <span>{language === 'fr' ? 'Voir tous les 8 projets' : 'View all 8 projects'}</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>{language === 'fr' ? 'Voir l\'ensemble des 8 projets' : 'View all 8 projects'}</span>
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
 
-          {/* Grid of 3 featured projects */}
+          {/* Grid of 3 featured projects with cover images */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
 
-          {/* Bottom Link */}
-          <div className="mt-12 text-center">
-            <Link
-              to="/projets"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700 transition-all"
-            >
-              <span>{language === 'fr' ? 'Consulter le catalogue complet avec filtres et fiches détaillées' : 'Browse full project catalog with filters'}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
         </div>
       </section>
 
       {/* ============================================================ */}
-      {/* 5. INTERNSHIPS & EXPERIENCE PREVIEW                          */}
+      {/* 5. INTERNSHIPS & PROFESSIONAL IMMERSION                      */}
       {/* ============================================================ */}
-      <section className="py-20 relative">
+      <section className="py-24 relative bg-slate-950/70 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 mb-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-orange-500/10 text-orange-400 border border-orange-500/30 mb-3">
                 <Briefcase className="w-3.5 h-3.5" />
                 <span>Expérience en Entreprise</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white">
-                {language === 'fr' ? 'Mes Stages & Immersion Terrain' : 'Internships & Field Experience'}
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+                {language === 'fr' ? 'Stages & Immersion Terrain' : 'Internships & Experience'}
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
-                {language === 'fr'
-                  ? 'Pratique réelle des chantiers industriels et du développement applicatif.'
-                  : 'Real-world practice in industrial field sites and software development.'}
-              </p>
             </div>
 
             <Link
               to="/stages"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/25 transition-all self-start md:self-auto"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs border border-white/10 transition-all self-start md:self-auto hover:scale-105"
             >
               <span>{language === 'fr' ? 'Découvrir tous mes stages' : 'View all internships'}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowUpRight className="w-4 h-4 text-orange-400" />
             </Link>
           </div>
 
@@ -437,57 +426,57 @@ export const HomePage: React.FC = () => {
             {featuredExperiences.map((exp) => (
               <div
                 key={exp.id}
-                className="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-white/10 hover:border-indigo-500/40 transition-all flex flex-col justify-between"
+                className="glass-card rounded-3xl p-8 border border-white/10 hover:border-orange-500/50 transition-all flex flex-col justify-between group shadow-xl"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="px-3.5 py-1 rounded-full text-xs font-extrabold bg-orange-500/15 text-orange-400 border border-orange-500/30">
                       {exp.badge[language]}
                     </span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                    <span className="text-xs text-slate-400 font-semibold">
                       {exp.period[language]}
                     </span>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-1">
+                  <h3 className="text-xl sm:text-2xl font-black text-white mb-1 group-hover:text-orange-400 transition-colors">
                     {exp.role[language]}
                   </h3>
                   
-                  <p className="text-xs sm:text-sm font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1.5 mb-4">
+                  <p className="text-xs sm:text-sm font-bold text-orange-400 flex items-center gap-1.5 mb-5">
                     <Building2 className="w-4 h-4" />
                     <span>{exp.company}</span>
-                    <span className="text-slate-400">•</span>
-                    <span className="text-slate-500 font-normal">{exp.location[language]}</span>
+                    <span className="text-slate-500">•</span>
+                    <span className="text-slate-400 font-normal">{exp.location[language]}</span>
                   </p>
 
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 line-clamp-3">
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6 font-normal">
                     {exp.description[language]}
                   </p>
 
-                  <div className="space-y-2 mb-6">
+                  <div className="space-y-2.5 mb-6">
                     {exp.tasks[language].slice(0, 3).map((task, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-blue-500 mt-0.5 flex-shrink-0" />
+                      <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
+                        <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
                         <span>{task}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div className="pt-5 border-t border-white/10 flex items-center justify-between">
                   <div className="flex flex-wrap gap-1.5">
                     {exp.technologies.slice(0, 3).map((tech, idx) => (
-                      <span key={idx} className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      <span key={idx} className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-white/5">
                         {tech}
                       </span>
                     ))}
                   </div>
                   <Link
                     to="/stages"
-                    className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+                    className="text-xs font-black text-orange-400 hover:text-orange-300 flex items-center gap-1"
                   >
                     <span>Détails</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
@@ -498,36 +487,50 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ============================================================ */}
-      {/* 6. CALL TO ACTION BANNER                                     */}
+      {/* 6. FINAL HIGH-IMPACT CALL TO ACTION (Behance Style)          */}
       {/* ============================================================ */}
-      <section className="py-20 relative bg-slate-50/50 dark:bg-[#070b12]/50 border-t border-slate-200/60 dark:border-slate-800/60">
+      <section className="py-24 relative">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="glass-card rounded-3xl p-8 sm:p-12 border border-slate-200 dark:border-white/10 text-center bg-gradient-to-r from-blue-600/10 via-indigo-600/10 to-purple-600/10 shadow-2xl">
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-3">
-              {language === 'fr' ? 'Prêt à collaborer sur vos défis technologiques ?' : 'Ready to collaborate on technological challenges?'}
+          <div className="rounded-3xl p-10 sm:p-16 border border-orange-500/30 text-center bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 shadow-2xl relative overflow-hidden">
+            
+            {/* Ambient orange glow inside banner */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-orange-500/15 rounded-full blur-[120px] pointer-events-none" />
+
+            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-orange-500/15 text-orange-400 border border-orange-500/30 mb-6">
+              Prêt pour de nouveaux défis
+            </span>
+
+            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
+              {language === 'fr' 
+                ? 'Donnons vie à vos projets d\'ingénierie.' 
+                : 'Let\'s build your engineering solutions.'}
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-8">
+
+            <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-10 leading-relaxed">
               {language === 'fr'
-                ? 'Je suis disponible immédiatement pour un stage d\'application / fin de cycle, une alternance ou un échange professionnel.'
-                : 'I am immediately available for internships, work-study programs, or professional opportunities.'}
+                ? 'Disponible pour un stage d\'application ou de fin de cycle, une alternance, ou une collaboration technique ambitieuse.'
+                : 'Available immediately for application internships, work-study programs, or ambitious technical collaborations.'}
             </p>
+
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-500/30 transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-black text-sm shadow-xl shadow-orange-500/30 transition-all hover:scale-105"
               >
                 <Send className="w-4 h-4" />
-                <span>{language === 'fr' ? 'Entrer en contact' : 'Get in touch'}</span>
+                <span>{language === 'fr' ? 'Démarrer une discussion' : 'Start a conversation'}</span>
               </Link>
+              
               <a
                 href="./docs/CV_KONE_HAMED_EIT.pdf"
                 download="CV_KONE_HAMED_EIT.pdf"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm border border-slate-200 dark:border-slate-700 transition-all"
+                className="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm border border-white/10 transition-all hover:scale-105"
               >
-                <FileDown className="w-4 h-4" />
-                <span>{language === 'fr' ? 'Télécharger mon CV (PDF)' : 'Download Resume (PDF)'}</span>
+                <FileDown className="w-4 h-4 text-orange-400" />
+                <span>{language === 'fr' ? 'Télécharger le CV officiel (PDF)' : 'Download Official CV (PDF)'}</span>
               </a>
             </div>
+
           </div>
         </div>
       </section>

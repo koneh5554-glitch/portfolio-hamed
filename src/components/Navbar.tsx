@@ -68,7 +68,7 @@ export const Navbar: React.FC = () => {
             }}
             className="flex items-center gap-3 group"
           >
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-black text-lg shadow-md shadow-blue-500/20 ring-1 ring-white/20 group-hover:scale-105 transition-transform">
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white font-black text-lg shadow-lg shadow-orange-500/30 ring-1 ring-white/20 group-hover:scale-105 transition-transform">
               <span>{profileData.pseudonym}</span>
               <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -76,10 +76,10 @@ export const Navbar: React.FC = () => {
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white group-hover:text-blue-500 transition-colors">
+              <span className="font-black text-sm sm:text-base tracking-tight text-white group-hover:text-orange-400 transition-colors">
                 {profileData.fullName}
               </span>
-              <span className="text-[11px] font-medium tracking-wide text-blue-600 dark:text-blue-400 flex items-center gap-1">
+              <span className="text-[11px] font-bold tracking-wide text-orange-400 flex items-center gap-1">
                 <Terminal className="w-3 h-3 inline" />
                 {profileData.academic.specialtyShort} • {profileData.academic.schoolShort}
               </span>
@@ -87,17 +87,17 @@ export const Navbar: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1.5 p-1 rounded-2xl glass-card border border-slate-200/80 dark:border-white/10 shadow-sm">
+          <nav className="hidden md:flex items-center gap-1 p-1.5 rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-xl shadow-xl">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
                   key={link.href}
                   to={link.href}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition-all duration-200 ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-xl transition-all duration-200 ${
                     active
-                      ? 'bg-blue-600 text-white shadow-md shadow-blue-500/30'
-                      : 'text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
+                      ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/30'
+                      : 'text-slate-300 hover:text-orange-400 hover:bg-white/5'
                   }`}
                 >
                   {link.icon}
@@ -113,30 +113,17 @@ export const Navbar: React.FC = () => {
             <button
               onClick={toggleLanguage}
               aria-label={t.lang.toggleLang}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-slate-200/70 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 hover:bg-blue-500/10 hover:text-blue-600 dark:hover:text-blue-400 border border-slate-300 dark:border-slate-700/60 transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl bg-slate-900/80 text-slate-300 hover:text-orange-400 hover:border-orange-500/40 border border-white/10 transition-all cursor-pointer"
             >
-              <Globe className="w-3.5 h-3.5 text-blue-500" />
+              <Globe className="w-3.5 h-3.5 text-orange-400" />
               <span>{language.toUpperCase()}</span>
-            </button>
-
-            {/* Theme Switch */}
-            <button
-              onClick={toggleTheme}
-              aria-label={t.theme.toggleTheme}
-              className="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 border border-slate-300 dark:border-slate-700/60 transition-all cursor-pointer"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400" />
-              ) : (
-                <Moon className="w-4 h-4 text-slate-700" />
-              )}
             </button>
 
             {/* Quick CV Download button */}
             <a
               href="./docs/CV_KONE_HAMED_EIT.pdf"
               download="CV_KONE_HAMED_EIT.pdf"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-500/30 hover:shadow-blue-500/50 transition-all"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-black rounded-xl bg-orange-500 hover:bg-orange-600 text-white shadow-md shadow-orange-500/30 hover:scale-105 transition-all"
             >
               <FileDown className="w-3.5 h-3.5" />
               <span>CV</span>

@@ -14,6 +14,7 @@ export const projectsData: Project[] = [
     category: 'embedded',
     status: 'study', // 'completed' | 'in_progress' | 'study'
     badgeAccent: 'blue',
+    image: './projects/robot-livraison.jpg',
     summary: {
       fr: 'Conception d\'un rover autonome motorisé à forte capacité de charge (300 kg soit 0,3 T) pour acheminer des bouteilles de gaz dans des zones périurbaines à voirie difficile.',
       en: 'Design of a heavy-duty motorized autonomous rover capable of carrying 300 kg (0.3 T) of gas cylinders in semi-urban areas with challenging terrain.',
@@ -91,6 +92,7 @@ export const projectsData: Project[] = [
     category: 'iot',
     status: 'completed',
     badgeAccent: 'cyan',
+    image: './projects/iot-thingsboard.jpg',
     summary: {
       fr: 'Développement complet d\'un tracker IoT autonome transmettant position GPS, vitesse et statut véhicule vers un tableau de bord ThingsBoard.',
       en: 'Full development of an autonomous IoT tracker streaming GPS coordinates, speed, and vehicle telemetry to a live ThingsBoard dashboard.',
@@ -166,6 +168,7 @@ export const projectsData: Project[] = [
     category: 'web',
     status: 'completed',
     badgeAccent: 'indigo',
+    image: './projects/web-dashboard.jpg',
     summary: {
       fr: 'Système d\'information scolaire sécurisé permettant la gestion des notes, calcul des moyennes semestrielles et traitement des réclamations étudiantes.',
       en: 'Secure academic information system for grade entry, GPA calculations, and student grade dispute workflows.',
@@ -242,6 +245,7 @@ export const projectsData: Project[] = [
     category: 'networks',
     status: 'completed',
     badgeAccent: 'amber',
+    image: './projects/linux-server.jpg',
     summary: {
       fr: 'Mise en place d\'une infrastructure d\'hébergement web complète sous Ubuntu Server dans un environnement virtualisé VirtualBox.',
       en: 'Complete web hosting stack deployment and administration on Ubuntu Server within a virtualized VirtualBox environment.',
@@ -542,6 +546,7 @@ export const projectsData: Project[] = [
     category: 'studies',
     status: 'study', // 'study' | 'in_progress' | 'completed'
     badgeAccent: 'teal',
+    image: './projects/fire-safety.jpg',
     summary: {
       fr: 'Étude d\'ingénierie technique portant sur la protection contre les surtensions atmosphériques et industrielles des infrastructures sensibles d\'un Data Center.',
       en: 'Comprehensive technical engineering study on transient surge and direct lightning strike mitigation for mission-critical Data Center infrastructures.',
