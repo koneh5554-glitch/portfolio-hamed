@@ -86,9 +86,9 @@ export const ContactForm: React.FC = () => {
             access_key: contactData.web3formsAccessKey,
             name: form.name,
             email: form.email,
-            subject: `[Portfolio CC] ${form.subject}`,
+            subject: `[Portfolio Hamed] ${form.subject}`,
             message: form.message,
-            from_name: 'Portfolio CC - Hamed Koné',
+            from_name: 'Portfolio Hamed Koné',
           }),
         });
 
@@ -111,18 +111,20 @@ export const ContactForm: React.FC = () => {
   };
 
   return (
-    <div className="rounded-2xl p-6 sm:p-8 bg-[#141922] border border-slate-800">
+    <div className="navy-card rounded-2xl p-6 sm:p-8 border border-amber-500/20">
       
-      <div className="flex items-center gap-2 mb-6">
-        <Mail className="w-5 h-5 text-[#ff5733]" />
-        <h3 className="text-lg font-bold text-white">
+      <div className="flex items-center gap-2 mb-5 pb-3 border-b border-amber-500/15">
+        <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400">
+          <Mail className="w-4 h-4" />
+        </div>
+        <h3 className="text-base font-bold text-white">
           {t.contact.formTitle}
         </h3>
       </div>
 
       {status === 'success' && (
-        <div className="p-4 mb-6 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-start gap-3 animate-in fade-in">
-          <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0" />
+        <div className="p-4 mb-5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-start gap-3">
+          <CheckCircle2 className="w-5 h-5 mt-0.5 shrink-0" />
           <div className="text-xs">
             <h4 className="font-bold text-sm text-emerald-300">{t.contact.successTitle}</h4>
             <p className="mt-1 leading-relaxed">
@@ -146,8 +148,8 @@ export const ContactForm: React.FC = () => {
       )}
 
       {status === 'error' && (
-        <div className="p-4 mb-6 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-start gap-3 animate-in fade-in">
-          <AlertCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
+        <div className="p-4 mb-5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 mt-0.5 shrink-0" />
           <div>
             <h4 className="font-bold text-sm">{t.contact.errorTitle}</h4>
             <p className="text-xs mt-1">{serverMessage || t.contact.errorMessage}</p>
@@ -173,9 +175,9 @@ export const ContactForm: React.FC = () => {
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder={t.contact.namePlaceholder}
-            className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-[#0e1217] border ${
-              errors.name ? 'border-rose-500' : 'border-slate-800'
-            } text-white placeholder-slate-500 focus:outline-none focus:border-[#ff5733] transition-all`}
+            className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-900 border ${
+              errors.name ? 'border-rose-500' : 'border-amber-500/30'
+            } text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-all`}
           />
           {errors.name && <p className="mt-1 text-[11px] text-rose-500">{errors.name}</p>}
         </div>
@@ -190,9 +192,9 @@ export const ContactForm: React.FC = () => {
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             placeholder={t.contact.emailPlaceholder}
-            className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-[#0e1217] border ${
-              errors.email ? 'border-rose-500' : 'border-slate-800'
-            } text-white placeholder-slate-500 focus:outline-none focus:border-[#ff5733] transition-all`}
+            className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-900 border ${
+              errors.email ? 'border-rose-500' : 'border-amber-500/30'
+            } text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-all`}
           />
           {errors.email && <p className="mt-1 text-[11px] text-rose-500">{errors.email}</p>}
         </div>
@@ -207,9 +209,9 @@ export const ContactForm: React.FC = () => {
             value={form.subject}
             onChange={(e) => setForm({ ...form, subject: e.target.value })}
             placeholder={t.contact.subjectPlaceholder}
-            className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-[#0e1217] border ${
-              errors.subject ? 'border-rose-500' : 'border-slate-800'
-            } text-white placeholder-slate-500 focus:outline-none focus:border-[#ff5733] transition-all`}
+            className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-900 border ${
+              errors.subject ? 'border-rose-500' : 'border-amber-500/30'
+            } text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-all`}
           />
           {errors.subject && <p className="mt-1 text-[11px] text-rose-500">{errors.subject}</p>}
         </div>
@@ -224,9 +226,9 @@ export const ContactForm: React.FC = () => {
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}
             placeholder={t.contact.messagePlaceholder}
-            className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-[#0e1217] border ${
-              errors.message ? 'border-rose-500' : 'border-slate-800'
-            } text-white placeholder-slate-500 focus:outline-none focus:border-[#ff5733] transition-all resize-y`}
+            className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-900 border ${
+              errors.message ? 'border-rose-500' : 'border-amber-500/30'
+            } text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-all resize-y`}
           />
           {errors.message && <p className="mt-1 text-[11px] text-rose-500">{errors.message}</p>}
         </div>
@@ -235,16 +237,16 @@ export const ContactForm: React.FC = () => {
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#ff5733] hover:bg-[#ff6e4e] shadow-md shadow-[#ff5733]/25 transition-all cursor-pointer disabled:opacity-50"
+          className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full font-bold text-xs sm:text-sm text-slate-950 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 shadow-md shadow-amber-500/25 hover:scale-[1.01] active:scale-95 transition-all cursor-pointer disabled:opacity-50"
         >
           {status === 'submitting' ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
               <span>{t.contact.sending}</span>
             </>
           ) : (
             <>
-              <Send className="w-4 h-4" />
+              <Send className="w-4 h-4 text-slate-950" />
               <span>{t.contact.sendButton}</span>
             </>
           )}
