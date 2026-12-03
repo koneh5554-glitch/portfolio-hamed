@@ -3,13 +3,13 @@ import { useLanguage } from '../translations/LanguageContext';
 import { ContactForm } from '../components/ContactForm';
 import { contactData } from '../data/contact';
 import { profileData } from '../data/profile';
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  MessageSquare, 
-  Copy, 
-  Check, 
+import {
+  Mail,
+  Phone,
+  MapPin,
+  MessageSquare,
+  Copy,
+  Check,
   ExternalLink,
   Send
 } from 'lucide-react';
@@ -33,28 +33,28 @@ export const ContactPage: React.FC = () => {
       <div className="absolute top-24 left-1/2 -translate-x-1/2 w-96 sm:w-[600px] h-96 bg-amber-500/8 rounded-full blur-[130px] pointer-events-none -z-10" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-4">
             <Send className="w-4 h-4" />
             <span>Échange & Opportunités</span>
           </div>
-          
+
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
             {t.contact.title}
           </h1>
-          
+
           <p className="text-base sm:text-lg text-slate-400 leading-relaxed">
             {t.contact.subtitle}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Left Column: Direct Info Cards & Channels */}
           <div className="lg:col-span-5 space-y-4">
-            
+
             <div className="glass-card rounded-3xl p-6 sm:p-8 border border-amber-500/15 shadow-xl">
               <h2 className="text-base sm:text-lg font-bold text-white mb-6">
                 {t.contact.directContactTitle}
@@ -190,8 +190,8 @@ export const ContactPage: React.FC = () => {
                 {t.contact.formTitle}
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mb-6">
-                {language === 'fr' 
-                  ? 'Remplissez le formulaire ci-dessous pour m\'adresser directement votre message.' 
+                {language === 'fr'
+                  ? 'Remplissez le formulaire ci-dessous pour m\'adresser directement votre message.'
                   : 'Fill in the form below to deliver your message directly.'}
               </p>
               <ContactForm />
