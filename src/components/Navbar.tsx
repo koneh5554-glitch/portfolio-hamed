@@ -50,26 +50,29 @@ export const Navbar: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'glass-panel shadow-lg shadow-black/10 py-3'
+          ? 'glass-panel shadow-lg shadow-black/20 py-3'
           : 'bg-transparent py-4 sm:py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
-          {/* Logo / Brand (Jensen Omega style) */}
+          {/* Logo / Brand — Gold Monogram KH */}
           <Link
             to="/"
             onClick={() => {
               setMobileMenuOpen(false);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-2 group"
+            className="flex items-center gap-2.5 group"
           >
-            <span className="font-extrabold text-base sm:text-lg tracking-tight text-white group-hover:text-slate-200 transition-colors">
+            {/* KH Monogram Badge */}
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 flex items-center justify-center shadow-md shadow-amber-500/30 group-hover:scale-105 transition-transform">
+              <span className="text-xs font-black text-slate-950 tracking-tight font-serif">KH</span>
+            </div>
+            <span className="font-extrabold text-sm sm:text-base tracking-wide text-white group-hover:text-amber-300 transition-colors">
               {profileData.fullName}
             </span>
-            <span className="w-2 h-2 rounded-full bg-[#ff5733]" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -82,13 +85,13 @@ export const Navbar: React.FC = () => {
                   to={link.href}
                   className={`transition-colors py-1 relative ${
                     active
-                      ? 'text-white font-bold'
-                      : 'hover:text-[#ff5733]'
+                      ? 'text-amber-400 font-bold'
+                      : 'hover:text-amber-300'
                   }`}
                 >
                   <span>{link.label}</span>
                   {active && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#ff5733] rounded-full" />
+                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-400 to-amber-600 rounded-full" />
                   )}
                 </Link>
               );
@@ -101,40 +104,50 @@ export const Navbar: React.FC = () => {
             <button
               onClick={toggleLanguage}
               aria-label={t.lang.toggleLang}
-              className="px-2.5 py-1 text-xs font-bold rounded-lg bg-slate-900 text-slate-400 hover:text-[#ff5733] border border-slate-800 transition-all cursor-pointer"
+              className="px-2.5 py-1 text-xs font-bold rounded-lg bg-slate-900/80 text-amber-400 hover:text-amber-300 border border-amber-500/30 hover:border-amber-400 transition-all cursor-pointer"
             >
               <span>{language.toUpperCase()}</span>
             </button>
 
-            {/* Contact CTA */}
-            <Link
-              to="/contact"
-              className="px-4 py-1.5 text-xs font-bold rounded-lg bg-[#ff5733] hover:bg-[#ff6e4e] text-white shadow-md shadow-[#ff5733]/20 transition-all"
+            {/* Theme toggle */}
+            <button
+              onClick={toggleTheme}
+              className="p-1.5 rounded-lg bg-slate-900/80 border border-amber-500/20 text-amber-400 hover:text-amber-300 transition-all"
             >
-              <span>{language === 'fr' ? 'Me contacter' : 'Contact'}</span>
-            </Link>
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
+            {/* CV CTA */}
+            <a
+              href="./docs/CV_KONE_HAMED.pdf"
+              download="CV_KONE_HAMED.pdf"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 text-slate-950 shadow-md shadow-amber-500/20 hover:scale-105 hover:shadow-amber-500/35 transition-all"
+            >
+              <FileDown className="w-3.5 h-3.5 text-slate-950" />
+              <span>CV</span>
+            </a>
           </div>
 
           {/* Mobile hamburger button */}
           <div className="flex md:hidden items-center gap-2">
             <button
               onClick={toggleLanguage}
-              className="px-2 py-1 text-xs font-bold rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200"
+              className="px-2 py-1 text-xs font-bold rounded-lg bg-slate-900 text-amber-400 border border-amber-500/30"
             >
               {language.toUpperCase()}
             </button>
             <button
               onClick={toggleTheme}
-              className="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200"
+              className="p-1.5 rounded-lg bg-slate-900 border border-amber-500/20 text-amber-400"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800"
+              className="p-2 rounded-xl text-amber-400 hover:bg-slate-800 border border-amber-500/20"
               aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
 
@@ -143,7 +156,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden glass-panel border-b border-slate-200 dark:border-slate-800 mt-2 py-4 px-6 shadow-2xl animate-in slide-in-from-top-4 duration-200">
+        <div className="md:hidden glass-panel border-b border-amber-500/20 mt-2 py-4 px-6 shadow-2xl">
           <nav className="flex flex-col gap-1.5">
             {navLinks.map((link) => {
               const active = isActive(link.href);
@@ -154,8 +167,8 @@ export const Navbar: React.FC = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center gap-2.5 px-3 py-2 text-sm font-semibold rounded-xl transition-all ${
                     active
-                      ? 'bg-blue-600 text-white'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      ? 'bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 text-slate-950'
+                      : 'text-slate-300 hover:bg-slate-800/80 hover:text-amber-300'
                   }`}
                 >
                   {link.icon}
@@ -164,11 +177,11 @@ export const Navbar: React.FC = () => {
               );
             })}
 
-            <div className="pt-3 mt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
+            <div className="pt-3 mt-2 border-t border-amber-500/20 flex flex-col gap-2">
               <a
-                href="./docs/CV_KONE_HAMED_EIT.pdf"
-                download="CV_KONE_HAMED_EIT.pdf"
-                className="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-semibold rounded-xl bg-blue-600 text-white shadow-md shadow-blue-500/20"
+                href="./docs/CV_KONE_HAMED.pdf"
+                download="CV_KONE_HAMED.pdf"
+                className="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-bold rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 text-slate-950 shadow-md"
               >
                 <FileDown className="w-4 h-4" />
                 <span>{language === 'fr' ? 'Télécharger mon CV (PDF)' : 'Download Resume (PDF)'}</span>
@@ -176,9 +189,9 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-semibold rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-white"
+                className="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-semibold rounded-full bg-slate-800 border border-amber-500/30 text-amber-400"
               >
-                <Send className="w-4 h-4 text-blue-500" />
+                <Send className="w-4 h-4" />
                 <span>{language === 'fr' ? 'Me contacter' : 'Contact me'}</span>
               </Link>
             </div>

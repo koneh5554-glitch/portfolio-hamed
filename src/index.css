@@ -2,14 +2,20 @@
 
 @layer base {
   :root {
+    /* Deep Navy Dark Palette */
     --bg-primary: #070b14;
     --bg-surface: #0c1220;
     --bg-card: #0f172a;
     --text-primary: #f8fafc;
     --text-secondary: #94a3b8;
-    --border-gold: rgba(245, 158, 11, 0.25);
+    --border-color: rgba(245, 158, 11, 0.15);
+
+    /* Gold Accent Palette */
     --gold-primary: #f59e0b;
-    --gold-hover: #d97706;
+    --gold-light: #fbbf24;
+    --gold-dark: #d97706;
+    --gold-pale: #fef08a;
+    --accent-glow: rgba(245, 158, 11, 0.25);
   }
 
   html {
@@ -26,47 +32,57 @@
   }
 }
 
-/* Custom scrollbar in Gold & Deep Navy */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-::-webkit-scrollbar-track {
-  background: #070b14;
-}
+/* Custom scrollbar — Gold on Navy */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #070b14; }
 ::-webkit-scrollbar-thumb {
   background: #1e293b;
   border-radius: 9999px;
   border: 1px solid rgba(245, 158, 11, 0.2);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #f59e0b;
+::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+
+/* ── Glass Panel (Navbar on scroll) ── */
+.glass-panel {
+  background: rgba(7, 11, 20, 0.90);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.15);
 }
 
-/* Custom Gold Utilities */
-.gold-gradient-bg {
-  background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #b45309 100%);
+/* ── Dark Navy Card ── */
+.glass-card {
+  background: #0d1424;
+  border: 1px solid rgba(245, 158, 11, 0.15);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.gold-gradient-text {
+.glass-card:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 14px 40px rgba(245, 158, 11, 0.08);
+  transform: translateY(-3px);
+}
+
+/* ── Gold Gradient Text ── */
+.gold-text {
   background: linear-gradient(135deg, #fef08a 0%, #fbbf24 40%, #f59e0b 80%, #d97706 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.navy-card {
-  background: #0d1424;
-  border: 1px solid rgba(245, 158, 11, 0.15);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+/* ── Gold Gradient Button ── */
+.gold-btn {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706);
+  color: #0a0f1d;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+.gold-btn:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+  transform: scale(1.03);
 }
 
-.navy-card:hover {
-  border-color: rgba(245, 158, 11, 0.45);
-  box-shadow: 0 10px 30px rgba(245, 158, 11, 0.1);
-  transform: translateY(-2px);
-}
-
-.gold-glow {
-  box-shadow: 0 0 25px rgba(245, 158, 11, 0.2);
-}
+/* ── Glow effects ── */
+.glow-gold { box-shadow: 0 0 32px rgba(245, 158, 11, 0.25); }
+.glow-gold-sm { box-shadow: 0 0 16px rgba(245, 158, 11, 0.2); }
