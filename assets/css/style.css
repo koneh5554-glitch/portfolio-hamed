@@ -658,6 +658,154 @@ img {
   }
 }
 
+/* Stages & Formation (stages.php) */
+.stages-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+}
+
+.stages-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.15rem 1.5rem;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.stages-stat-item:last-child {
+  border-right: none;
+}
+
+.stages-stat-num {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: var(--gold-500);
+  line-height: 1;
+}
+
+.stages-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.stages-timeline {
+  position: relative;
+}
+
+.stage-entry {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 1.5rem;
+  position: relative;
+  padding-bottom: 2.25rem;
+}
+
+.stage-date-col {
+  text-align: right;
+  padding-top: 0.15rem;
+}
+
+.stage-period {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stage-type {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.15rem;
+}
+
+.stage-body-col {
+  position: relative;
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--border-subtle);
+}
+
+.stage-dot {
+  position: absolute;
+  left: -5px;
+  top: 0.4rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold-500);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+}
+
+.stage-tasks {
+  list-style: none;
+  margin: 0.9rem 0 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.stage-tasks li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.stage-tasks li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--gold-500);
+  font-weight: 900;
+}
+
+.stages-sidebar {
+  position: sticky;
+  top: 5.5rem;
+}
+
+@media (max-width: 900px) {
+  .stages-stats {
+    grid-template-columns: 1fr;
+  }
+  .stages-stat-item {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .stages-stat-item:last-child {
+    border-bottom: none;
+  }
+  .stages-layout {
+    grid-template-columns: 1fr;
+  }
+  .stages-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .stage-entry {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .stage-date-col {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+}
+
 /* Footer */
 .footer {
   border-top: 1px solid var(--border-subtle);
