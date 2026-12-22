@@ -41,24 +41,24 @@ $projects = [
     [
         'id' => 'robot-livraison',
         'category' => 'embedded',
-        'categoryLabel' => 'Systèmes Embarqués',
-        'status' => 'Finalisé',
-        'title' => 'Robot Autonome de Livraison de Gaz',
-        'subtitle' => 'Navigation autonome, détection d\'obstacles et asservissement moteur',
-        'summary' => 'Conception et programmation d\'un robot mobile capable de transporter une charge et d\'éviter les obstacles grâce à des capteurs ultrasoniques et une régulation PWM.',
+        'categoryLabel' => 'Systèmes Embarqués & IoT',
+        'status' => 'Projet Professionnel',
+        'title' => 'Robot Autonome de Livraison de Bouteilles de Gaz',
+        'subtitle' => 'Quartier Lycée de Tiébissou — ESP32, Moteur BLDC, GNSS RTK & supervision Django/MQTT',
+        'summary' => 'Conception et réalisation d\'un robot mobile autonome à quatre roues (type voiturette) capable de transporter 24 bouteilles de gaz B6 (144 kg) le long d\'un parcours défini, avec détection d\'obstacles et supervision à distance.',
         'image' => 'assets/img/projects/robot-livraison.jpg',
-        'technologies' => ['Arduino', 'C/C++', 'Capteurs Ultrasons', 'Pont en H L298N', 'PWM'],
+        'technologies' => ['ESP32', 'Moteur BLDC', 'HC-SR04', 'SinoGNSS K827', 'LiFePO4', 'MQTT / WebSocket', 'Django', 'PostgreSQL', 'Leaflet'],
         'metrics' => [
-            ['value' => '98%', 'label' => 'Fiabilité évitement'],
-            ['value' => '15 kg', 'label' => 'Charge utile'],
+            ['value' => '24 B6 (144 kg)', 'label' => 'Charge utile'],
+            ['value' => '4 heures', 'label' => 'Autonomie batterie'],
         ],
-        'context' => 'Projet académique visant à automatiser le transport de bouteilles de gaz en milieu domestique ou industriel léger.',
-        'problem' => 'Assurer un déplacement fluide et sécurisé sans collision dans un environnement encombré.',
-        'solution' => 'Intégration d\'un microcontrôleur Arduino couplé à des capteurs HC-SR04 et un pilotage différentiel des moteurs.',
+        'context' => 'Dans le quartier Lycée de Tiébissou, la livraison de bouteilles de gaz B6 à la main, à vélo ou à moto dans des ruelles étroites impose un effort physique important et des risques de chute. Projet mené à l\'INP-HB (ESI) en équipe (Kone Hamed, Cisse Yaya, Momo Yeri Grâce Divine).',
+        'problem' => 'Concevoir un véhicule autonome compact à quatre roues capable de transporter jusqu\'à 300 kg de masse totale en toute sécurité, de détecter et contourner les obstacles, et d\'offrir 4 heures d\'autonomie.',
+        'solution' => 'Architecture combinant une caisse en tubes carrés d\'acier (140×100×75 cm), un moteur brushless BLDC alimenté par batterie LiFePO4, une commande par ESP32 avec capteurs ultrasoniques HC-SR04, localisation SinoGNSS K827, ESP32-CAM et supervision temps réel via MQTT, WebSocket, Django, PostgreSQL et OpenStreetMap/Leaflet.',
         'results' => [
-            'Déplacement autonome et évitement d\'obstacles en temps réel',
-            'Stabilité mécanique validée sous charge',
-            'Interface de commande manuelle de secours intégrée'
+            'Dimensionnement mécanique complet pour 24 bouteilles B6 (144 kg de charge utile, 300 kg masse totale)',
+            'Schéma structurel de câblage et brochage complet de l\'ESP32 validés',
+            'Architecture de supervision temps réel (MQTT + Django + PostgreSQL + Leaflet) définie'
         ]
     ],
     [
