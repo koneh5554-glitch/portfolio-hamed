@@ -46,7 +46,7 @@ $projects = [
         'title' => 'Robot Autonome de Livraison de Bouteilles de Gaz',
         'subtitle' => 'Quartier Lycée de Tiébissou — ESP32, Moteur BLDC, GNSS RTK & supervision Django/MQTT',
         'summary' => 'Conception et réalisation d\'un robot mobile autonome à quatre roues (type voiturette) capable de transporter 24 bouteilles de gaz B6 (144 kg) le long d\'un parcours défini, avec détection d\'obstacles et supervision à distance.',
-        'image' => 'assets/img/projects/robot-livraison.jpg',
+        'image' => 'assets/img/projects/robot-livraison.jpg?v=2',
         'technologies' => ['ESP32', 'Moteur BLDC', 'HC-SR04', 'SinoGNSS K827', 'LiFePO4', 'MQTT / WebSocket', 'Django', 'PostgreSQL', 'Leaflet'],
         'metrics' => [
             ['value' => '24 B6 (144 kg)', 'label' => 'Charge utile'],
