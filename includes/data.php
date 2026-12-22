@@ -70,7 +70,7 @@ $projects = [
         'title' => 'Balise GPS Connectée pour les Véhicules de l\'INP-HB',
         'subtitle' => 'Géolocalisation temps réel (ESP32 + SIM808), sauvegarde carte SD et supervision ThingsBoard',
         'summary' => 'Conception et réalisation d\'un système embarqué de géolocalisation basé sur ESP32 et SIM808 transmettant en temps réel la position et la vitesse des véhicules vers ThingsBoard, avec sauvegarde locale sur carte SD en zone blanche.',
-        'image' => 'assets/img/projects/iot-thingsboard.jpg?v=2',
+        'image' => 'assets/img/projects/iot-thingsboard.jpg?v=3',
         'technologies' => ['ESP32', 'SIM808 (GPS/GPRS)', 'Carte Micro SD', 'LM2596', 'ThingsBoard', 'HTTP / JSON', 'C++ (Arduino IDE)'],
         'metrics' => [
             ['value' => '15 s', 'label' => 'Intervalle télémétrie'],
