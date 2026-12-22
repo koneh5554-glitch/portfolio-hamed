@@ -806,6 +806,92 @@ img {
   }
 }
 
+/* Parcours (apropos.php) */
+.parcours-section {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 2.5rem;
+  padding: 2.25rem 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.parcours-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--gold-500);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-top: 0.25rem;
+}
+
+.parcours-edu-item {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.parcours-edu-item:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.parcours-bullets {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem 1.5rem;
+  margin-top: 0.85rem;
+}
+
+.parcours-bullets li {
+  position: relative;
+  padding-left: 0.9rem;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+}
+
+.parcours-bullets li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--gold-500);
+  font-weight: 900;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1.5rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.9rem;
+}
+
+.skill-row:last-child {
+  border-bottom: none;
+}
+
+.atout-card {
+  border-top: 2px solid var(--gold-500);
+  padding-top: 0.9rem;
+}
+
+@media (max-width: 820px) {
+  .parcours-section,
+  .parcours-edu-item,
+  .skill-row {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .parcours-bullets {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Footer */
 .footer {
   border-top: 1px solid var(--border-subtle);
