@@ -15,8 +15,8 @@ include 'includes/header.php';
 ?>
 
 <main class="page-wrapper">
-  <div class="container" style="max-width:960px;">
-    <div style="margin-bottom:1.5rem;">
+  <div class="container" style="max-width:1040px;">
+    <div style="margin-bottom:2rem;">
       <a href="projets.php" class="text-muted" style="font-size:0.88rem; font-weight:600;">← Retour aux projets</a>
     </div>
 
@@ -27,17 +27,27 @@ include 'includes/header.php';
         <a href="projets.php" class="btn btn-gold">Voir tous les projets</a>
       </div>
     <?php else: ?>
-      <div class="card" style="margin-bottom:1.5rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+      <!-- En-tête éditorial -->
+      <div style="margin-bottom:2.5rem;">
+        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.85rem;">
           <span class="badge"><?php echo htmlspecialchars($project['categoryLabel']); ?></span>
           <span class="pill"><?php echo htmlspecialchars($project['status']); ?></span>
         </div>
-        <h1 style="font-size:2.1rem; font-weight:900; margin-bottom:0.5rem;"><?php echo htmlspecialchars($project['title']); ?></h1>
-        <p class="text-gold" style="font-weight:700; margin-bottom:1rem;"><?php echo htmlspecialchars($project['subtitle']); ?></p>
-        <p class="text-soft" style="margin-bottom:1.5rem;"><?php echo htmlspecialchars($project['summary']); ?></p>
+
+        <h1 style="font-size:clamp(2rem, 4.5vw, 2.8rem); font-weight:900; line-height:1.15; margin-bottom:0.6rem;">
+          <?php echo htmlspecialchars($project['title']); ?>
+        </h1>
+
+        <p class="text-gold" style="font-weight:700; font-size:1rem; margin-bottom:0.9rem;">
+          <?php echo htmlspecialchars($project['subtitle']); ?>
+        </p>
+
+        <p class="text-muted" style="font-size:0.96rem; max-width:760px; margin-bottom:1.5rem;">
+          <?php echo htmlspecialchars($project['summary']); ?>
+        </p>
 
         <?php if (!empty($project['demoUrl'])): ?>
-          <div style="margin-bottom:1.5rem;">
+          <div style="margin-bottom:1.75rem;">
             <a href="<?php echo htmlspecialchars($project['demoUrl']); ?>" target="_blank" class="btn btn-gold">
               Accéder au projet en direct →
             </a>
@@ -45,7 +55,7 @@ include 'includes/header.php';
         <?php endif; ?>
 
         <?php if (!empty($project['gallery']) && count($project['gallery']) > 1): ?>
-          <div class="grid-2" style="margin-bottom:1.5rem;">
+          <div class="grid-2" style="margin-bottom:1.75rem;">
             <?php foreach ($project['gallery'] as $img): ?>
               <div style="border-radius:1rem; overflow:hidden; border:1px solid var(--border-subtle); max-height:360px;">
                 <img src="<?php echo htmlspecialchars($img); ?>" alt="<?php echo htmlspecialchars($project['title']); ?>" style="width:100%; height:100%; object-fit:cover;">
@@ -53,50 +63,59 @@ include 'includes/header.php';
             <?php endforeach; ?>
           </div>
         <?php elseif (!empty($project['image'])): ?>
-          <div style="border-radius:1rem; overflow:hidden; border:1px solid var(--border-subtle); margin-bottom:1.5rem; max-height:420px;">
-            <img src="<?php echo htmlspecialchars($project['image']); ?>" alt="<?php echo htmlspecialchars($project['title']); ?>" style="width:100%; height:100%; object-fit:cover;">
+          <div style="border-radius:1rem; overflow:hidden; border:1px solid var(--border-subtle); margin-bottom:1.75rem; max-height:440px; <?php echo (!empty($project['imageFit']) && $project['imageFit'] === 'contain') ? 'background:#ffffff; padding:1rem;' : ''; ?>">
+            <img src="<?php echo htmlspecialchars($project['image']); ?>" alt="<?php echo htmlspecialchars($project['title']); ?>" style="width:100%; height:100%; <?php echo (!empty($project['imageFit']) && $project['imageFit'] === 'contain') ? 'object-fit:contain;' : 'object-fit:cover;'; ?>">
           </div>
         <?php endif; ?>
 
-        <div class="grid-2">
+        <!-- Métriques -->
+        <div style="display:flex; flex-wrap:wrap; gap:2.5rem; padding-top:0.5rem;">
           <?php foreach ($project['metrics'] as $m): ?>
-            <div style="background:var(--bg-input); border:1px solid var(--border-gold); border-radius:0.85rem; padding:0.9rem; text-align:center;">
-              <div class="text-gold" style="font-size:1.25rem; font-weight:900;"><?php echo htmlspecialchars($m['value']); ?></div>
-              <div class="text-muted" style="font-size:0.78rem;"><?php echo htmlspecialchars($m['label']); ?></div>
+            <div>
+              <div class="text-gold" style="font-size:1.45rem; font-weight:900;"><?php echo htmlspecialchars($m['value']); ?></div>
+              <div class="text-muted" style="font-size:0.8rem;"><?php echo htmlspecialchars($m['label']); ?></div>
             </div>
           <?php endforeach; ?>
         </div>
       </div>
 
-      <div class="grid-2" style="margin-bottom:1.5rem;">
-        <div class="card">
-          <h3 style="font-size:0.9rem; text-transform:uppercase; color:var(--gold-400); margin-bottom:0.6rem;">Contexte</h3>
-          <p class="text-soft" style="font-size:0.9rem;"><?php echo htmlspecialchars($project['context']); ?></p>
+      <!-- Sections éditoriales -->
+      <section class="parcours-section">
+        <div class="parcours-label">CONTEXTE</div>
+        <div class="text-soft" style="font-size:0.95rem; line-height:1.7;">
+          <?php echo htmlspecialchars($project['context']); ?>
         </div>
-        <div class="card">
-          <h3 style="font-size:0.9rem; text-transform:uppercase; color:var(--gold-400); margin-bottom:0.6rem;">Problématique</h3>
-          <p class="text-soft" style="font-size:0.9rem;"><?php echo htmlspecialchars($project['problem']); ?></p>
-        </div>
-      </div>
+      </section>
 
-      <div class="card" style="margin-bottom:1.5rem;">
-        <h3 style="font-size:0.9rem; text-transform:uppercase; color:var(--gold-400); margin-bottom:0.6rem;">Solution & Architecture</h3>
-        <p class="text-soft" style="font-size:0.92rem; margin-bottom:1.25rem;"><?php echo htmlspecialchars($project['solution']); ?></p>
-        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-          <?php foreach ($project['technologies'] as $t): ?>
-            <span class="pill"><?php echo htmlspecialchars($t); ?></span>
-          <?php endforeach; ?>
+      <section class="parcours-section">
+        <div class="parcours-label">PROBLÉMATIQUE</div>
+        <div class="text-soft" style="font-size:0.95rem; line-height:1.7;">
+          <?php echo htmlspecialchars($project['problem']); ?>
         </div>
-      </div>
+      </section>
 
-      <div class="card">
-        <h3 style="font-size:0.9rem; text-transform:uppercase; color:var(--gold-400); margin-bottom:0.75rem;">Résultats obtenus</h3>
-        <ul style="list-style:none; display:flex; flex-direction:column; gap:0.6rem;">
+      <section class="parcours-section">
+        <div class="parcours-label">SOLUTION &amp; STACK</div>
+        <div>
+          <p class="text-soft" style="font-size:0.95rem; line-height:1.7; margin-bottom:1.25rem;">
+            <?php echo htmlspecialchars($project['solution']); ?>
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <?php foreach ($project['technologies'] as $t): ?>
+              <span class="pill"><?php echo htmlspecialchars($t); ?></span>
+            <?php endforeach; ?>
+          </div>
+        </div>
+      </section>
+
+      <section class="parcours-section">
+        <div class="parcours-label">RÉSULTATS</div>
+        <ul class="parcours-bullets" style="grid-template-columns:1fr; margin-top:0;">
           <?php foreach ($project['results'] as $r): ?>
-            <li class="text-soft" style="font-size:0.9rem;">✓ <?php echo htmlspecialchars($r); ?></li>
+            <li><?php echo htmlspecialchars($r); ?></li>
           <?php endforeach; ?>
         </ul>
-      </div>
+      </section>
     <?php endif; ?>
   </div>
 </main>
