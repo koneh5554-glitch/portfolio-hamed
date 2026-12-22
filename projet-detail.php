@@ -16,8 +16,15 @@ include 'includes/header.php';
 
 <main class="page-wrapper">
   <div class="container" style="max-width:1040px;">
-    <div style="margin-bottom:2rem;">
-      <a href="projets.php" class="text-muted" style="font-size:0.88rem; font-weight:600;">← Retour aux projets</a>
+    <div style="margin-bottom:2rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+      <a href="projets.php" class="btn btn-outline" style="padding:0.45rem 1rem; font-size:0.8rem;">
+        ← Retour aux projets
+      </a>
+      <?php if ($project): ?>
+        <span class="text-muted" style="font-size:0.8rem;">
+          Projets &nbsp;/&nbsp; <span class="text-gold"><?php echo htmlspecialchars($project['categoryLabel']); ?></span>
+        </span>
+      <?php endif; ?>
     </div>
 
     <?php if (!$project): ?>
