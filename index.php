@@ -60,8 +60,8 @@ $featuredProjects = array_slice($projects, 0, 3);
         $isReverse = ($index % 2 === 1);
       ?>
         <div class="project-row <?php echo $isReverse ? 'reverse' : ''; ?>">
-          <div class="project-visual">
-            <img src="<?php echo htmlspecialchars($p['image']); ?>" alt="<?php echo htmlspecialchars($p['title']); ?>" loading="lazy">
+          <div class="project-visual" <?php echo (!empty($p['imageFit']) && $p['imageFit'] === 'contain') ? 'style="background:#ffffff; padding:0.75rem;"' : ''; ?>>
+            <img src="<?php echo htmlspecialchars($p['image']); ?>" alt="<?php echo htmlspecialchars($p['title']); ?>" loading="lazy" <?php echo (!empty($p['imageFit']) && $p['imageFit'] === 'contain') ? 'style="object-fit:contain;"' : ''; ?>>
           </div>
           <div>
             <span class="project-num"><?php echo $num; ?></span>

@@ -39,8 +39,8 @@ include 'includes/header.php';
                  data-category="<?php echo htmlspecialchars($p['category']); ?>"
                  data-search="<?php echo htmlspecialchars($searchBlob); ?>">
           <div>
-            <div class="project-thumb">
-              <img src="<?php echo htmlspecialchars($p['image']); ?>" alt="<?php echo htmlspecialchars($p['title']); ?>" loading="lazy">
+            <div class="project-thumb" <?php echo (!empty($p['imageFit']) && $p['imageFit'] === 'contain') ? 'style="background:#ffffff; padding:0.5rem;"' : ''; ?>>
+              <img src="<?php echo htmlspecialchars($p['image']); ?>" alt="<?php echo htmlspecialchars($p['title']); ?>" loading="lazy" <?php echo (!empty($p['imageFit']) && $p['imageFit'] === 'contain') ? 'style="object-fit:contain;"' : ''; ?>>
             </div>
             <div class="project-body">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
