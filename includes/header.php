@@ -31,7 +31,8 @@ if (!isset($activePage)) { $activePage = 'home'; }
       </nav>
 
       <div class="nav-actions">
-        <span class="nav-chip">FR</span>
+        <button type="button" id="langToggle" class="nav-chip-gold" title="Langue">FR</button>
+        <button type="button" id="themeToggle" class="nav-chip-gold" aria-label="Changer le thème" title="Thème clair / sombre">🌙</button>
         <a href="docs/CV_KONE_HAMED_EIT.pdf" download class="btn btn-gold" style="padding: 0.42rem 0.95rem; font-size: 0.78rem;">
           CV
         </a>

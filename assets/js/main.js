@@ -1,4 +1,31 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // Thème clair / sombre
+  const themeToggle = document.getElementById('themeToggle');
+  if (localStorage.getItem('theme') === 'light') {
+    document.body.classList.add('light-mode');
+    if (themeToggle) themeToggle.textContent = '☀️';
+  }
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      themeToggle.textContent = isLight ? '☀️' : '🌙';
+    });
+  }
+
+  // Bouton langue FR / EN
+  const langToggle = document.getElementById('langToggle');
+  if (langToggle) {
+    const savedLang = localStorage.getItem('lang') || 'FR';
+    langToggle.textContent = savedLang;
+    langToggle.addEventListener('click', () => {
+      const next = langToggle.textContent === 'FR' ? 'EN' : 'FR';
+      langToggle.textContent = next;
+      localStorage.setItem('lang', next);
+    });
+  }
+
   // Menu mobile
   const mobileToggle = document.getElementById('mobileToggle');
   const navLinks = document.getElementById('navLinks');

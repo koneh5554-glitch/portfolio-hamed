@@ -189,6 +189,49 @@ img {
   font-weight: 700;
 }
 
+.nav-chip-gold {
+  padding: 0.38rem 0.7rem;
+  border-radius: 0.55rem;
+  background: #0d1424;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: var(--gold-400);
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-chip-gold:hover {
+  border-color: var(--gold-400);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+body.light-mode {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-input: #f1f5f9;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-soft: #1e293b;
+  --border-subtle: rgba(15, 23, 42, 0.12);
+}
+
+body.light-mode .navbar {
+  background: rgba(248, 250, 252, 0.9);
+}
+
+body.light-mode .brand,
+body.light-mode .hero-title,
+body.light-mode .hero-hello,
+body.light-mode .nav-link:hover,
+body.light-mode .nav-link.active {
+  color: #0f172a;
+}
+
 .mobile-toggle {
   display: none;
   background: var(--bg-card);
