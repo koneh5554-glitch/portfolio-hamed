@@ -35,8 +35,15 @@ $featuredProjects = array_slice($projects, 0, 3);
 
         <div class="hero-socials">
           <span class="social-label" data-i18n="label_networks">RÉSEAUX :</span>
-          <a href="<?php echo $profile['github']; ?>" target="_blank" class="pill">GitHub</a>
-          <a href="<?php echo $profile['linkedin']; ?>" target="_blank" class="pill">LinkedIn</a>
+          <a href="<?php echo $profile['github']; ?>" target="_blank" class="pill" style="display:inline-flex; align-items:center; gap:0.4rem;">
+            GitHub
+          </a>
+          <a href="<?php echo $profile['linkedin']; ?>" target="_blank" class="pill" style="display:inline-flex; align-items:center; gap:0.4rem;">
+            LinkedIn
+          </a>
+          <a href="https://wa.me/<?php echo $profile['whatsapp']; ?>" target="_blank" class="pill" style="display:inline-flex; align-items:center; gap:0.4rem; border-color:rgba(34, 197, 94, 0.4); color:#4ade80;">
+            WhatsApp
+          </a>
         </div>
       </div>
 
