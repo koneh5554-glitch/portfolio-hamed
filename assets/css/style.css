@@ -42,9 +42,9 @@ img {
 }
 
 .container {
-  max-width: 1120px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 2rem;
 }
 
 .text-gold { color: var(--gold-500); }
@@ -252,7 +252,7 @@ img {
 }
 
 .section {
-  padding: 4.5rem 0;
+  padding: 3rem 0;
 }
 
 .card {
@@ -290,11 +290,10 @@ img {
 
 /* Hero */
 .hero {
-  min-height: 82vh;
   display: flex;
   align-items: center;
-  padding-top: 6rem;
-  padding-bottom: 3rem;
+  padding-top: 6.5rem;
+  padding-bottom: 2.5rem;
 }
 
 .hero-grid {
