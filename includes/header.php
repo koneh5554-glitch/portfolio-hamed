@@ -17,7 +17,10 @@ if (!isset($activePage)) { $activePage = 'home'; }
 <body>
   <header class="navbar">
     <div class="container navbar-inner">
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      <a href="index.php" class="brand">
+        <span class="brand-logo">KH</span>
+        <span>KONÉ HAMED</span>
+      </a>
 
       <nav class="nav-links" id="navLinks">
         <a href="index.php" class="nav-link <?php echo $activePage === 'home' ? 'active' : ''; ?>">Accueil</a>
@@ -32,6 +35,7 @@ if (!isset($activePage)) { $activePage = 'home'; }
         <a href="docs/CV_KONE_HAMED_EIT.pdf" download class="btn btn-gold" style="padding: 0.42rem 0.95rem; font-size: 0.78rem;">
           CV
         </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
       </div>
     </div>
   </header>

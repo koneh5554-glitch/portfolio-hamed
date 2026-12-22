@@ -12,12 +12,32 @@ $featuredProjects = array_slice($projects, 0, 3);
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="hero-greeting">Bonjour, je suis</div>
-        <h1 class="hero-title">Koné Hamed</h1>
+        <div class="hero-hello">
+          Hello <span class="text-gold">.</span>
+        </div>
+
+        <div class="hero-sub">
+          <span class="hero-line"></span>
+          <span>Je suis Hamed</span>
+        </div>
+
+        <h1 class="hero-title">Technicien Supérieur</h1>
+        <div class="hero-subtitle">EIT & Développeur Informatique</div>
+
         <p class="hero-desc">
-          Technicien Supérieur en Électronique, Informatique et Télécommunications à l'INP-HB. Je conçois des systèmes connectés, des applications web et des solutions embarquées.
+          Élève Technicien Supérieur à l'INP-HB (ESI). Je conçois et développe des solutions concrètes associant systèmes embarqués, IoT et programmation logicielle.
         </p>
-        <a href="contact.php" class="btn btn-gold">Me contacter</a>
+
+        <div class="hero-actions">
+          <a href="contact.php" class="btn btn-gold">Me contacter</a>
+          <a href="<?php echo $profile['cvPdf']; ?>" download class="btn btn-outline">Mon CV (PDF)</a>
+        </div>
+
+        <div class="hero-socials">
+          <span class="social-label">RÉSEAUX :</span>
+          <a href="<?php echo $profile['github']; ?>" target="_blank" class="pill">GitHub</a>
+          <a href="<?php echo $profile['linkedin']; ?>" target="_blank" class="pill">LinkedIn</a>
+        </div>
       </div>
 
       <div>
@@ -45,8 +65,8 @@ $featuredProjects = array_slice($projects, 0, 3);
           </div>
           <div>
             <span class="project-num"><?php echo $num; ?></span>
-            <h3 style="font-size:1.5rem; font-weight:800; margin-bottom:0.65rem;"><?php echo htmlspecialchars($p['title']); ?></h3>
-            <p class="text-muted" style="font-size:0.95rem; margin-bottom:1.25rem;"><?php echo htmlspecialchars($p['summary']); ?></p>
+            <h3 style="font-size:1.45rem; font-weight:800; margin-bottom:0.6rem;"><?php echo htmlspecialchars($p['title']); ?></h3>
+            <p class="text-muted" style="font-size:0.94rem; margin-bottom:1.25rem;"><?php echo htmlspecialchars($p['summary']); ?></p>
             <a href="projet-detail.php?id=<?php echo urlencode($p['id']); ?>" style="font-weight:700; font-size:0.88rem; color:#ffffff;">
               Voir le projet →
             </a>
@@ -54,7 +74,7 @@ $featuredProjects = array_slice($projects, 0, 3);
         </div>
       <?php endforeach; ?>
 
-      <div style="text-align:center; margin-top:2rem;">
+      <div style="text-align:center; margin-top:1.5rem;">
         <a href="projets.php" class="btn btn-outline">Voir tous les projets →</a>
       </div>
     </div>
@@ -63,13 +83,14 @@ $featuredProjects = array_slice($projects, 0, 3);
   <!-- CONTACT RAPIDE -->
   <section class="section" style="text-align:center;">
     <div class="container">
-      <h2 style="font-size:2rem; font-weight:900; margin-bottom:0.75rem;">Contact</h2>
-      <p class="text-muted" style="font-size:0.92rem;">
+      <h2 style="font-size:2rem; font-weight:900; margin-bottom:0.5rem;">Contact</h2>
+      <p class="text-muted" style="font-size:0.92rem; margin-bottom:1rem;">
+        Retrouvez-moi sur GitHub et LinkedIn.
+      </p>
+      <p class="text-muted" style="font-size:0.88rem;">
         <a href="mailto:<?php echo $profile['email']; ?>"><?php echo $profile['email']; ?></a>
         &nbsp;•&nbsp;
         <a href="tel:<?php echo str_replace(' ', '', $profile['phone']); ?>"><?php echo $profile['phone']; ?></a>
-        &nbsp;•&nbsp;
-        <a href="<?php echo $profile['github']; ?>" target="_blank">github.com/koneh5554-glitch</a>
       </p>
     </div>
   </section>
