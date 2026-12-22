@@ -24,8 +24,8 @@ include 'includes/header.php';
         <span class="text-muted" style="font-size:0.86rem;">stages en entreprise</span>
       </div>
       <div class="stages-stat-item">
-        <span class="stages-stat-num">1</span>
-        <span class="text-muted" style="font-size:0.86rem;">apprentissage en électromécanique</span>
+        <span class="stages-stat-num">3</span>
+        <span class="text-muted" style="font-size:0.86rem;">formations (électromécanique, anglais, service civique)</span>
       </div>
       <div class="stages-stat-item">
         <span class="stages-stat-num">3</span>

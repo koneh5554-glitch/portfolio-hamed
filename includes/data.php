@@ -205,5 +205,34 @@ $experiences = [
             'Lecture de schémas électriques et utilisation d\'appareils de mesure'
         ],
         'technologies' => ['Électromécanique', 'Diagnostic électrique', 'Câblage', 'Outillage']
+    ],
+    [
+        'id' => 'formation-service-civique',
+        'badge' => 'Formation Civique',
+        'role' => 'Service Civique National (OSCN)',
+        'company' => 'Office du Service Civique National',
+        'location' => 'Côte d\'Ivoire',
+        'period' => '2024 - 2025',
+        'description' => 'Formation citoyenne, leadership, discipline, travail en équipe et engagement communautaire.',
+        'tasks' => [
+            'Participation aux activités citoyennes et d\'intérêt général',
+            'Développement du sens des responsabilités et de la discipline',
+            'Esprit d\'équipe et gestion de projets collectifs'
+        ],
+        'technologies' => ['Leadership', 'Citoyenneté', 'Travail en équipe']
+    ],
+    [
+        'id' => 'formation-anglais',
+        'badge' => 'Formation Linguistique',
+        'role' => 'Formation en Anglais',
+        'company' => 'Formation Certifiante',
+        'location' => 'Côte d\'Ivoire',
+        'period' => '2024',
+        'description' => 'Renforcement des compétences en anglais général et technique pour la communication professionnelle et la documentation.',
+        'tasks' => [
+            'Compréhension et rédaction de documentation technique en anglais',
+            'Communication orale et expression professionnelle'
+        ],
+        'technologies' => ['Anglais technique', 'Communication']
     ]
 ];
