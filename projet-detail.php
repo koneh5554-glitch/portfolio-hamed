@@ -44,8 +44,16 @@ include 'includes/header.php';
           </div>
         <?php endif; ?>
 
-        <?php if (!empty($project['image'])): ?>
-          <div style="border-radius:1rem; overflow:hidden; border:1px solid var(--border-gold); margin-bottom:1.5rem; max-height:420px;">
+        <?php if (!empty($project['gallery']) && count($project['gallery']) > 1): ?>
+          <div class="grid-2" style="margin-bottom:1.5rem;">
+            <?php foreach ($project['gallery'] as $img): ?>
+              <div style="border-radius:1rem; overflow:hidden; border:1px solid var(--border-subtle); max-height:360px;">
+                <img src="<?php echo htmlspecialchars($img); ?>" alt="<?php echo htmlspecialchars($project['title']); ?>" style="width:100%; height:100%; object-fit:cover;">
+              </div>
+            <?php endforeach; ?>
+          </div>
+        <?php elseif (!empty($project['image'])): ?>
+          <div style="border-radius:1rem; overflow:hidden; border:1px solid var(--border-subtle); margin-bottom:1.5rem; max-height:420px;">
             <img src="<?php echo htmlspecialchars($project['image']); ?>" alt="<?php echo htmlspecialchars($project['title']); ?>" style="width:100%; height:100%; object-fit:cover;">
           </div>
         <?php endif; ?>

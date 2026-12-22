@@ -61,7 +61,15 @@ $featuredProjects = array_slice($projects, 0, 3);
       ?>
         <div class="project-row <?php echo $isReverse ? 'reverse' : ''; ?>">
           <div class="project-visual" <?php echo (!empty($p['imageFit']) && $p['imageFit'] === 'contain') ? 'style="background:#ffffff; padding:0.75rem;"' : ''; ?>>
-            <img src="<?php echo htmlspecialchars($p['image']); ?>" alt="<?php echo htmlspecialchars($p['title']); ?>" loading="lazy" <?php echo (!empty($p['imageFit']) && $p['imageFit'] === 'contain') ? 'style="object-fit:contain;"' : ''; ?>>
+            <?php if (!empty($p['gallery']) && count($p['gallery']) > 1): ?>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.35rem; width:100%; height:100%;">
+                <?php foreach ($p['gallery'] as $img): ?>
+                  <img src="<?php echo htmlspecialchars($img); ?>" alt="<?php echo htmlspecialchars($p['title']); ?>" loading="lazy" style="width:100%; height:100%; object-fit:cover;">
+                <?php endforeach; ?>
+              </div>
+            <?php else: ?>
+              <img src="<?php echo htmlspecialchars($p['image']); ?>" alt="<?php echo htmlspecialchars($p['title']); ?>" loading="lazy" <?php echo (!empty($p['imageFit']) && $p['imageFit'] === 'contain') ? 'style="object-fit:contain;"' : ''; ?>>
+            <?php endif; ?>
           </div>
           <div>
             <span class="project-num"><?php echo $num; ?></span>
