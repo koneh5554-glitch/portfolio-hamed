@@ -18,23 +18,23 @@ $featuredProjects = array_slice($projects, 0, 3);
 
         <div class="hero-sub">
           <span class="hero-line"></span>
-          <span>Je suis Hamed</span>
+          <span data-i18n="hero_im">Je suis Hamed</span>
         </div>
 
-        <h1 class="hero-title">Technicien Supérieur</h1>
-        <div class="hero-subtitle">EIT & Développeur Informatique</div>
+        <h1 class="hero-title" data-i18n="hero_title">Technicien Supérieur</h1>
+        <div class="hero-subtitle" data-i18n="hero_subtitle">EIT & Développeur Informatique</div>
 
-        <p class="hero-desc">
+        <p class="hero-desc" data-i18n="hero_desc">
           Élève Technicien Supérieur à l'INP-HB (ESI). Je conçois et développe des solutions concrètes associant systèmes embarqués, IoT et programmation logicielle.
         </p>
 
         <div class="hero-actions">
-          <a href="contact.php" class="btn btn-gold">Me contacter</a>
-          <a href="<?php echo $profile['cvPdf']; ?>" download class="btn btn-outline">Mon CV (PDF)</a>
+          <a href="contact.php" class="btn btn-gold" data-i18n="btn_contact">Me contacter</a>
+          <a href="<?php echo $profile['cvPdf']; ?>" download class="btn btn-outline" data-i18n="btn_cv">Mon CV (PDF)</a>
         </div>
 
         <div class="hero-socials">
-          <span class="social-label">RÉSEAUX :</span>
+          <span class="social-label" data-i18n="label_networks">RÉSEAUX :</span>
           <a href="<?php echo $profile['github']; ?>" target="_blank" class="pill">GitHub</a>
           <a href="<?php echo $profile['linkedin']; ?>" target="_blank" class="pill">LinkedIn</a>
         </div>

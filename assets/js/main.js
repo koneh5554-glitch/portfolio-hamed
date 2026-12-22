@@ -14,15 +14,56 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Bouton langue FR / EN
+  // Bouton langue FR / EN avec traduction
+  const translations = {
+    FR: {
+      nav_home: 'Accueil',
+      nav_projects: 'Projets',
+      nav_stages: 'Stages',
+      nav_about: 'Parcours',
+      nav_contact: 'Contact',
+      hero_im: 'Je suis Hamed',
+      hero_title: 'Technicien Supérieur',
+      hero_subtitle: 'EIT & Développeur Informatique',
+      hero_desc: "Élève Technicien Supérieur à l'INP-HB (ESI). Je conçois et développe des solutions concrètes associant systèmes embarqués, IoT et programmation logicielle.",
+      btn_contact: 'Me contacter',
+      btn_cv: 'Mon CV (PDF)',
+      label_networks: 'RÉSEAUX :'
+    },
+    EN: {
+      nav_home: 'Home',
+      nav_projects: 'Projects',
+      nav_stages: 'Internships',
+      nav_about: 'Background',
+      nav_contact: 'Contact',
+      hero_im: "I'm Hamed",
+      hero_title: 'Higher Technician',
+      hero_subtitle: 'EIT & Software Developer',
+      hero_desc: 'Higher Technician student in EIT at INP-HB (ESI). I design and build practical solutions combining embedded systems, IoT, and software development.',
+      btn_contact: 'Contact me',
+      btn_cv: 'My Resume (PDF)',
+      label_networks: 'NETWORKS :'
+    }
+  };
+
+  function applyLanguage(lang) {
+    const dict = translations[lang] || translations.FR;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+  }
+
   const langToggle = document.getElementById('langToggle');
   if (langToggle) {
     const savedLang = localStorage.getItem('lang') || 'FR';
     langToggle.textContent = savedLang;
+    applyLanguage(savedLang);
     langToggle.addEventListener('click', () => {
       const next = langToggle.textContent === 'FR' ? 'EN' : 'FR';
       langToggle.textContent = next;
       localStorage.setItem('lang', next);
+      applyLanguage(next);
     });
   }
 

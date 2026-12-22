@@ -23,11 +23,11 @@ if (!isset($activePage)) { $activePage = 'home'; }
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="index.php" class="nav-link <?php echo $activePage === 'home' ? 'active' : ''; ?>">Accueil</a>
-        <a href="projets.php" class="nav-link <?php echo $activePage === 'projects' ? 'active' : ''; ?>">Projets</a>
-        <a href="stages.php" class="nav-link <?php echo $activePage === 'experience' ? 'active' : ''; ?>">Stages</a>
-        <a href="apropos.php" class="nav-link <?php echo $activePage === 'about' ? 'active' : ''; ?>">Parcours</a>
-        <a href="contact.php" class="nav-link <?php echo $activePage === 'contact' ? 'active' : ''; ?>">Contact</a>
+        <a href="index.php" data-i18n="nav_home" class="nav-link <?php echo $activePage === 'home' ? 'active' : ''; ?>">Accueil</a>
+        <a href="projets.php" data-i18n="nav_projects" class="nav-link <?php echo $activePage === 'projects' ? 'active' : ''; ?>">Projets</a>
+        <a href="stages.php" data-i18n="nav_stages" class="nav-link <?php echo $activePage === 'experience' ? 'active' : ''; ?>">Stages</a>
+        <a href="apropos.php" data-i18n="nav_about" class="nav-link <?php echo $activePage === 'about' ? 'active' : ''; ?>">Parcours</a>
+        <a href="contact.php" data-i18n="nav_contact" class="nav-link <?php echo $activePage === 'contact' ? 'active' : ''; ?>">Contact</a>
       </nav>
 
       <div class="nav-actions">
