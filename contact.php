@@ -71,7 +71,118 @@ include 'includes/header.php';
         </form>
       </div>
     </div>
+
+    <!-- Carte Interactive Multi-Vues (2D / 3D / Satellite / Sombre) -->
+    <div class="card" style="margin-top:2rem;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;">
+        <div>
+          <h2 style="font-size:1.25rem; font-weight:800;">Localisation Interactive</h2>
+          <p class="text-muted" style="font-size:0.85rem;">INP-HB Yamoussoukro, Côte d'Ivoire — Changez de vue ci-contre</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;" id="mapModeButtons">
+          <button type="button" data-map-mode="2d" class="btn btn-gold" style="padding:0.45rem 0.9rem; font-size:0.8rem;">2D Plan</button>
+          <button type="button" data-map-mode="3d" class="btn btn-outline" style="padding:0.45rem 0.9rem; font-size:0.8rem;">3D Perspective</button>
+          <button type="button" data-map-mode="satellite" class="btn btn-outline" style="padding:0.45rem 0.9rem; font-size:0.8rem;">Satellite</button>
+          <button type="button" data-map-mode="dark" class="btn btn-outline" style="padding:0.45rem 0.9rem; font-size:0.8rem;">Sombre</button>
+        </div>
+      </div>
+
+      <div id="interactiveMap" style="width:100%; height:400px; border-radius:1rem; overflow:hidden; border:1px solid var(--border-gold); background:#0a0f1c;"></div>
+    </div>
   </div>
 </main>
+
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const mapContainer = document.getElementById('interactiveMap');
+  if (!mapContainer || typeof maplibregl === 'undefined') return;
+
+  const coords = [-5.2436, 6.8768]; // INP-HB Yamoussoukro
+
+  const styles = {
+    osm: {
+      version: 8,
+      sources: {
+        osm: {
+          type: 'raster',
+          tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+          tileSize: 256,
+          attribution: '© OpenStreetMap'
+        }
+      },
+      layers: [{ id: 'osm', type: 'raster', source: 'osm' }]
+    },
+    satellite: {
+      version: 8,
+      sources: {
+        sat: {
+          type: 'raster',
+          tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+          tileSize: 256,
+          attribution: '© Esri'
+        }
+      },
+      layers: [{ id: 'sat', type: 'raster', source: 'sat' }]
+    },
+    dark: {
+      version: 8,
+      sources: {
+        dark: {
+          type: 'raster',
+          tiles: ['https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png'],
+          tileSize: 256,
+          attribution: '© CARTO'
+        }
+      },
+      layers: [{ id: 'dark', type: 'raster', source: 'dark' }]
+    }
+  };
+
+  const map = new maplibregl.Map({
+    container: 'interactiveMap',
+    style: styles.osm,
+    center: coords,
+    zoom: 15,
+    pitch: 0,
+    bearing: 0
+  });
+
+  map.addControl(new maplibregl.NavigationControl(), 'top-right');
+
+  new maplibregl.Marker({ color: '#f59e0b' })
+    .setLngLat(coords)
+    .setPopup(new maplibregl.Popup().setHTML('<strong style="color:#0f172a;">Koné Hamed</strong><br><span style="color:#334155;">INP-HB Yamoussoukro</span>'))
+    .addTo(map);
+
+  const modeButtons = document.querySelectorAll('[data-map-mode]');
+  modeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      modeButtons.forEach((b) => {
+        b.classList.remove('btn-gold');
+        b.classList.add('btn-outline');
+      });
+      btn.classList.remove('btn-outline');
+      btn.classList.add('btn-gold');
+
+      const mode = btn.getAttribute('data-map-mode');
+      if (mode === '2d') {
+        map.setStyle(styles.osm);
+        map.easeTo({ pitch: 0, bearing: 0, zoom: 15, duration: 800 });
+      } else if (mode === '3d') {
+        map.setStyle(styles.osm);
+        map.easeTo({ pitch: 60, bearing: -25, zoom: 16, duration: 1000 });
+      } else if (mode === 'satellite') {
+        map.setStyle(styles.satellite);
+        map.easeTo({ pitch: 45, bearing: 0, zoom: 16, duration: 800 });
+      } else if (mode === 'dark') {
+        map.setStyle(styles.dark);
+        map.easeTo({ pitch: 35, bearing: 15, zoom: 15, duration: 800 });
+      }
+    });
+  });
+});
+</script>
 
 <?php include 'includes/footer.php'; ?>

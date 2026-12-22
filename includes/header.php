@@ -17,22 +17,21 @@ if (!isset($activePage)) { $activePage = 'home'; }
 <body>
   <header class="navbar">
     <div class="container navbar-inner">
-      <a href="index.php" class="brand">
-        <span class="brand-logo">KH</span>
-        <span>Koné Hamed</span>
-      </a>
-
       <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
 
       <nav class="nav-links" id="navLinks">
         <a href="index.php" class="nav-link <?php echo $activePage === 'home' ? 'active' : ''; ?>">Accueil</a>
-        <a href="apropos.php" class="nav-link <?php echo $activePage === 'about' ? 'active' : ''; ?>">À propos</a>
         <a href="projets.php" class="nav-link <?php echo $activePage === 'projects' ? 'active' : ''; ?>">Projets</a>
         <a href="stages.php" class="nav-link <?php echo $activePage === 'experience' ? 'active' : ''; ?>">Stages</a>
+        <a href="apropos.php" class="nav-link <?php echo $activePage === 'about' ? 'active' : ''; ?>">Parcours</a>
         <a href="contact.php" class="nav-link <?php echo $activePage === 'contact' ? 'active' : ''; ?>">Contact</a>
-        <a href="docs/CV_KONE_HAMED_EIT.pdf" download class="btn btn-gold" style="padding: 0.5rem 1rem; font-size: 0.8rem;">
-          Mon CV (PDF)
-        </a>
       </nav>
+
+      <div class="nav-actions">
+        <span class="nav-chip">FR</span>
+        <a href="docs/CV_KONE_HAMED_EIT.pdf" download class="btn btn-gold" style="padding: 0.42rem 0.95rem; font-size: 0.78rem;">
+          CV
+        </a>
+      </div>
     </div>
   </header>
