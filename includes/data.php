@@ -66,23 +66,23 @@ $projects = [
         'id' => 'iot-thingsboard',
         'category' => 'iot',
         'categoryLabel' => 'IoT & Télémétrie',
-        'status' => 'Opérationnel',
-        'title' => 'Balise GPS Connectée & Suivi de Flotte',
-        'subtitle' => 'Géolocalisation temps réel via GSM/GPRS et tableau de bord ThingsBoard',
-        'summary' => 'Système de télémétrie embarqué basé sur ESP32 et module SIM808 transmettant les coordonnées GPS vers une plateforme IoT.',
+        'status' => 'Prototype Validé',
+        'title' => 'Balise GPS Connectée pour les Véhicules de l\'INP-HB',
+        'subtitle' => 'Géolocalisation temps réel (ESP32 + SIM808), sauvegarde carte SD et supervision ThingsBoard',
+        'summary' => 'Conception et réalisation d\'un système embarqué de géolocalisation basé sur ESP32 et SIM808 transmettant en temps réel la position et la vitesse des véhicules vers ThingsBoard, avec sauvegarde locale sur carte SD en zone blanche.',
         'image' => 'assets/img/projects/iot-thingsboard.jpg',
-        'technologies' => ['ESP32', 'SIM808', 'MQTT', 'ThingsBoard', 'GPS/GPRS'],
+        'technologies' => ['ESP32', 'SIM808 (GPS/GPRS)', 'Carte Micro SD', 'LM2596', 'ThingsBoard', 'HTTP / JSON', 'C++ (Arduino IDE)'],
         'metrics' => [
-            ['value' => '< 3s', 'label' => 'Latence envoi'],
-            ['value' => '24/7', 'label' => 'Supervision'],
+            ['value' => '15 s', 'label' => 'Intervalle télémétrie'],
+            ['value' => '32 Go', 'label' => 'Boîte noire SD'],
         ],
-        'context' => 'Besoin de suivi en temps réel de véhicules ou d\'équipements mobiles à moindre coût.',
-        'problem' => 'Maintenir une transmission fiable même en zone à faible couverture réseau.',
-        'solution' => 'Mise en place d\'un buffer local sur ESP32 et publication MQTT vers ThingsBoard avec alertes de géorepérage.',
+        'context' => 'Projet découverte et d\'application mené à l\'INP-HB (ESI, 2025-2026) pour doter la flotte de véhicules de l\'institut d\'un suivi en temps réel, prévenir les vols et optimiser la logistique.',
+        'problem' => 'Assurer un suivi fiable et continu des véhicules même en cas de coupure GSM/GPRS (zones blanches) tout en maîtrisant le coût du prototype.',
+        'solution' => 'Microcontrôleur ESP32 couplé au module SIM808 (GPS + GSM/GPRS), régulateur LM2596, lecteur carte Micro SD (fichier backup.txt synchronisé automatiquement au retour réseau) et tableau de bord ThingsBoard (carte OpenStreetMap, jauge de vitesse, historique).',
         'results' => [
-            'Visualisation cartographique en direct des trajets',
-            'Historique des positions et alertes automatisées',
-            'Réduction de la consommation énergétique en mode veille'
+            'Prototype assemblé, simulé sous Proteus et testé avec succès en conditions réelles',
+            'Transmission HTTP/JSON toutes les 15 secondes vers ThingsBoard Cloud',
+            'Sauvegarde locale sur carte SD et resynchronisation automatique en cas de perte réseau'
         ]
     ],
     [
