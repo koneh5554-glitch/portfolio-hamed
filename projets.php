@@ -7,58 +7,80 @@ include 'includes/header.php';
 
 <main class="page-wrapper">
   <div class="container">
-    <div style="text-align:center; max-width:720px; margin:0 auto 2.5rem;">
-      <span class="badge" style="margin-bottom:0.75rem;">Catalogue des Réalisations</span>
-      <h1 style="font-size:2.5rem; font-weight:900; margin-bottom:0.75rem;">Mes Projets Techniques</h1>
-      <p class="text-muted">Robotique autonome, télémétrie IoT, développement web, administration Linux et sécurité incendie.</p>
+    <!-- En-tête -->
+    <div style="margin-bottom:2rem;">
+      <h1 style="font-size:clamp(2.2rem, 5vw, 3.2rem); font-weight:900; line-height:1.1; margin-bottom:0.5rem;">
+        Mes <span class="text-gold">projets</span>
+      </h1>
+      <p class="text-muted" style="font-size:0.95rem; margin-bottom:1.5rem;">
+        Électronique, systèmes embarqués, IoT, réseaux et développement web.
+      </p>
+
+      <!-- Filtres & Recherche -->
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <button type="button" data-filter="all" class="btn btn-gold" style="padding:0.45rem 1rem; font-size:0.8rem;">Tous</button>
+          <button type="button" data-filter="embedded" class="btn btn-outline" style="padding:0.45rem 1rem; font-size:0.8rem;">Embarqué</button>
+          <button type="button" data-filter="iot" class="btn btn-outline" style="padding:0.45rem 1rem; font-size:0.8rem;">IoT</button>
+          <button type="button" data-filter="web" class="btn btn-outline" style="padding:0.45rem 1rem; font-size:0.8rem;">Développement Web</button>
+          <button type="button" data-filter="electronics" class="btn btn-outline" style="padding:0.45rem 1rem; font-size:0.8rem;">Électronique & SSI</button>
+          <button type="button" data-filter="networks" class="btn btn-outline" style="padding:0.45rem 1rem; font-size:0.8rem;">Réseaux</button>
+        </div>
+
+        <input type="text" id="projectSearch" class="form-control" style="max-width:260px; padding:0.5rem 0.9rem;" placeholder="Rechercher...">
+      </div>
     </div>
 
-    <!-- Filtres & Recherche -->
-    <div class="card" style="margin-bottom:2rem;">
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;">
-        <input type="text" id="projectSearch" class="form-control" style="max-width:340px;" placeholder="Rechercher un projet ou une techno...">
-        <span id="resultCount" class="text-muted" style="font-size:0.85rem; font-weight:600;"><?php echo count($projects); ?> projet(s) trouvé(s)</span>
-      </div>
-
-      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-        <button type="button" data-filter="all" class="btn btn-gold" style="padding:0.45rem 0.9rem; font-size:0.8rem;">Tous</button>
-        <button type="button" data-filter="embedded" class="btn btn-outline" style="padding:0.45rem 0.9rem; font-size:0.8rem;">Embarqué</button>
-        <button type="button" data-filter="iot" class="btn btn-outline" style="padding:0.45rem 0.9rem; font-size:0.8rem;">IoT</button>
-        <button type="button" data-filter="web" class="btn btn-outline" style="padding:0.45rem 0.9rem; font-size:0.8rem;">Web</button>
-        <button type="button" data-filter="electronics" class="btn btn-outline" style="padding:0.45rem 0.9rem; font-size:0.8rem;">Électronique</button>
-        <button type="button" data-filter="networks" class="btn btn-outline" style="padding:0.45rem 0.9rem; font-size:0.8rem;">Réseaux</button>
-      </div>
-    </div>
-
-    <!-- Grille -->
-    <div class="grid-3">
-      <?php foreach ($projects as $p):
+    <!-- Timeline Projets -->
+    <div class="projects-timeline">
+      <?php foreach ($projects as $index => $p):
+        $num = str_pad($index + 1, 2, '0', STR_PAD_LEFT);
+        $isReverse = ($index % 2 === 1);
         $searchBlob = $p['title'] . ' ' . $p['subtitle'] . ' ' . $p['summary'] . ' ' . implode(' ', $p['technologies']);
       ?>
-        <article class="card project-card project-item"
+        <article class="timeline-item project-item <?php echo $isReverse ? 'reverse' : ''; ?>"
                  data-category="<?php echo htmlspecialchars($p['category']); ?>"
                  data-search="<?php echo htmlspecialchars($searchBlob); ?>">
-          <div>
-            <div class="project-thumb" <?php echo (!empty($p['imageFit']) && $p['imageFit'] === 'contain') ? 'style="background:#ffffff; padding:0.5rem;"' : ''; ?>>
-              <img src="<?php echo htmlspecialchars($p['image']); ?>" alt="<?php echo htmlspecialchars($p['title']); ?>" loading="lazy" <?php echo (!empty($p['imageFit']) && $p['imageFit'] === 'contain') ? 'style="object-fit:contain;"' : ''; ?>>
-            </div>
-            <div class="project-body">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
-                <span class="badge"><?php echo htmlspecialchars($p['categoryLabel']); ?></span>
-                <span class="text-muted" style="font-size:0.75rem;"><?php echo htmlspecialchars($p['status']); ?></span>
+          <span class="timeline-node"></span>
+
+          <div class="timeline-visual">
+            <div class="timeline-window">
+              <div class="timeline-window-bar">
+                <span class="dot dot-r"></span>
+                <span class="dot dot-y"></span>
+                <span class="dot dot-g"></span>
+                <span style="margin-left:0.4rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  <?php echo htmlspecialchars($p['title']); ?>
+                </span>
               </div>
-              <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:0.4rem;"><?php echo htmlspecialchars($p['title']); ?></h3>
-              <p class="text-muted" style="font-size:0.85rem; margin-bottom:1rem;"><?php echo htmlspecialchars($p['summary']); ?></p>
-              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
-                <?php foreach (array_slice($p['technologies'], 0, 4) as $t): ?>
-                  <span class="pill"><?php echo htmlspecialchars($t); ?></span>
-                <?php endforeach; ?>
+              <div class="timeline-window-body" <?php echo (!empty($p['imageFit']) && $p['imageFit'] === 'contain') ? 'style="background:#ffffff; padding:0.5rem;"' : ''; ?>>
+                <img src="<?php echo htmlspecialchars($p['image']); ?>" alt="<?php echo htmlspecialchars($p['title']); ?>" loading="lazy" <?php echo (!empty($p['imageFit']) && $p['imageFit'] === 'contain') ? 'style="object-fit:contain;"' : ''; ?>>
               </div>
             </div>
           </div>
-          <div class="project-footer">
-            <a href="projet-detail.php?id=<?php echo urlencode($p['id']); ?>" class="btn btn-outline" style="width:100%;">
-              Voir la fiche détaillée →
+
+          <div class="timeline-content">
+            <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.65rem;">
+              <span class="badge"><?php echo $num; ?></span>
+              <span class="text-muted" style="font-size:0.8rem; font-weight:600;"><?php echo htmlspecialchars($p['categoryLabel']); ?></span>
+            </div>
+
+            <h2 style="font-size:1.55rem; font-weight:800; margin-bottom:0.55rem;">
+              <?php echo htmlspecialchars($p['title']); ?>
+            </h2>
+
+            <p class="text-muted" style="font-size:0.92rem; margin-bottom:1rem;">
+              <?php echo htmlspecialchars($p['summary']); ?>
+            </p>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1.15rem;">
+              <?php foreach (array_slice($p['technologies'], 0, 4) as $t): ?>
+                <span class="pill"><?php echo htmlspecialchars($t); ?></span>
+              <?php endforeach; ?>
+            </div>
+
+            <a href="projet-detail.php?id=<?php echo urlencode($p['id']); ?>" class="text-gold" style="font-weight:700; font-size:0.88rem;">
+              ▸ Voir le détail →
             </a>
           </div>
         </article>
