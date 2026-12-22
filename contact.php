@@ -6,11 +6,15 @@ include 'includes/header.php';
 ?>
 
 <main class="page-wrapper">
-  <div class="container" style="max-width:1040px;">
-    <div style="text-align:center; margin-bottom:3rem;">
-      <span class="badge" style="margin-bottom:0.75rem;">Échange & Opportunités</span>
-      <h1 style="font-size:2.5rem; font-weight:900; margin-bottom:0.75rem;">Me Contacter</h1>
-      <p class="text-muted">Disponible pour un stage de fin de cycle, une opportunité ou un projet technique.</p>
+  <div class="container" style="max-width:1120px;">
+    <div style="margin-bottom:2.5rem;">
+      <div class="parcours-label" style="margin-bottom:0.5rem;">CONTACT</div>
+      <h1 style="font-size:clamp(2.2rem, 5vw, 3rem); font-weight:900; line-height:1.1; margin-bottom:0.6rem;">
+        Me contacter
+      </h1>
+      <p class="text-muted" style="font-size:0.96rem; max-width:620px;">
+        Disponible pour un stage de fin de cycle, une opportunité professionnelle ou un projet technique.
+      </p>
     </div>
 
     <div class="grid-2" style="align-items:start;">
