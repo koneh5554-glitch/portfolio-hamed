@@ -17,34 +17,34 @@ include 'includes/header.php';
       </p>
     </div>
 
-    <div class="grid-2" style="align-items:start;">
-      <!-- Coordonnées -->
-      <div class="card" style="display:flex; flex-direction:column; gap:1rem;">
-        <h2 style="font-size:1.25rem; font-weight:800; margin-bottom:0.25rem;">Coordonnées directes</h2>
-
-        <div style="background:var(--bg-input); border:1px solid var(--border-gold); border-radius:0.85rem; padding:0.9rem; display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+    <div class="grid-2" style="align-items:start; gap:3rem;">
+      <!-- Coordonnées épurées -->
+      <div style="display:flex; flex-direction:column;">
+        <div style="padding:1.25rem 0; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:1rem;">
           <div>
-            <div class="text-muted" style="font-size:0.75rem;">Email</div>
-            <a href="mailto:<?php echo $profile['email']; ?>" style="font-weight:700; font-size:0.9rem;"><?php echo $profile['email']; ?></a>
+            <div class="parcours-label" style="margin-bottom:0.25rem;">EMAIL</div>
+            <a href="mailto:<?php echo $profile['email']; ?>" style="font-weight:700; font-size:1rem;"><?php echo $profile['email']; ?></a>
           </div>
-          <button type="button" id="copyEmailBtn" data-email="<?php echo $profile['email']; ?>" class="btn btn-outline" style="padding:0.4rem 0.75rem; font-size:0.75rem;">
+          <button type="button" id="copyEmailBtn" data-email="<?php echo $profile['email']; ?>" class="btn btn-outline" style="padding:0.4rem 0.9rem; font-size:0.75rem;">
             Copier
           </button>
         </div>
 
-        <div style="background:var(--bg-input); border:1px solid var(--border-gold); border-radius:0.85rem; padding:0.9rem;">
-          <div class="text-muted" style="font-size:0.75rem;">Téléphone</div>
-          <a href="tel:<?php echo str_replace(' ', '', $profile['phone']); ?>" style="font-weight:700; font-size:0.9rem;"><?php echo $profile['phone']; ?></a>
+        <div style="padding:1.25rem 0; border-top:1px solid var(--border-subtle);">
+          <div class="parcours-label" style="margin-bottom:0.25rem;">TÉLÉPHONE</div>
+          <a href="tel:+2250141467705" style="font-weight:700; font-size:1rem;"><?php echo $profile['phone']; ?></a>
         </div>
 
-        <div style="background:var(--bg-input); border:1px solid var(--border-gold); border-radius:0.85rem; padding:0.9rem;">
-          <div class="text-muted" style="font-size:0.75rem;">WhatsApp</div>
-          <a href="https://wa.me/<?php echo $profile['whatsapp']; ?>" target="_blank" class="text-gold" style="font-weight:700; font-size:0.9rem;">Discuter sur WhatsApp →</a>
+        <div style="padding:1.25rem 0; border-top:1px solid var(--border-subtle);">
+          <div class="parcours-label" style="margin-bottom:0.25rem;">WHATSAPP</div>
+          <a href="https://wa.me/<?php echo $profile['whatsapp']; ?>" target="_blank" style="font-weight:700; font-size:1rem; color:#4ade80;">
+            Discuter sur WhatsApp →
+          </a>
         </div>
 
-        <div style="background:var(--bg-input); border:1px solid var(--border-gold); border-radius:0.85rem; padding:0.9rem;">
-          <div class="text-muted" style="font-size:0.75rem;">Localisation</div>
-          <div style="font-weight:700; font-size:0.9rem;"><?php echo $profile['location']; ?></div>
+        <div style="padding:1.25rem 0; border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle);">
+          <div class="parcours-label" style="margin-bottom:0.25rem;">LOCALISATION</div>
+          <div style="font-weight:700; font-size:1rem;"><?php echo $profile['location']; ?></div>
         </div>
       </div>
 
